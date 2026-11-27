@@ -1,0 +1,5 @@
+﻿# File saved with a UTF-8 BOM and no final newline.
+mixed-port: 7890
+mode: rule
+rules:
+  - MATCH,DIRECT

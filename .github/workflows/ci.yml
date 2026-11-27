@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # Spec target from the plan: mihomo v1.19.x. Bump deliberately.
+  MIHOMO_VERSION: v1.19.34
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache: false
+      - name: Get mihomo ${{ env.MIHOMO_VERSION }}
+        run: |
+          set -euo pipefail
+          url="https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_VERSION}/mihomo-linux-amd64-compatible-${MIHOMO_VERSION}.gz"
+          if curl -fsSL "$url" -o mihomo.gz; then
+            gunzip mihomo.gz
+          else
+            # Fallback: build the tagged source from the Go module proxy.
+            echo "Release asset not found, building ${MIHOMO_VERSION} from source"
+            curl -fsSL "https://proxy.golang.org/github.com/metacubex/mihomo/@v/${MIHOMO_VERSION}.zip" -o src.zip
+            unzip -q src.zip -d src
+            (cd "src/github.com/metacubex/mihomo@${MIHOMO_VERSION}" && go build -trimpath -tags with_gvisor -o "$GITHUB_WORKSPACE/mihomo" .)
+          fi
+          chmod +x mihomo
+          echo "MIHOMO_BIN=$PWD/mihomo" >> "$GITHUB_ENV"
+          ./mihomo -v
+      # Unit + round-trip tests; tests/mihomo.test.ts runs `mihomo -t` on every
+      # exported fixture because MIHOMO_BIN is set.
+      - run: npm test
+      # Same gate from the shell, as a second, tool-independent check.
+      - run: bash scripts/mihomo-check.sh
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+  pages:
+    # Static deploy to GitHub Pages from main. Enable Pages with source
+    # "GitHub Actions" in the repository settings first.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4

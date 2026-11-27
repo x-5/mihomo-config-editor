@@ -1,0 +1,14 @@
+# Windows line endings must survive export.
+mixed-port: 7890
+mode: rule
+proxies:
+  - name: n1
+    type: http
+    server: proxy.example.com
+    port: 8080
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies: [n1, DIRECT]
+rules:
+  - MATCH,Proxy

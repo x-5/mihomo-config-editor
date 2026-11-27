@@ -1,0 +1,75 @@
+# Listeners with each routing mode: direct proxy binding, sub-rule binding,
+# and global rules matched through IN-NAME / IN-USER / IN-TYPE / IN-PORT.
+mode: rule
+log-level: info
+mixed-port: 7890
+authentication:
+  - "alice:alice-pass"
+
+listeners:
+  - name: socks-direct-out
+    type: socks
+    port: 10808
+    listen: 127.0.0.1
+    proxy: jp-vless              # bound straight to an outbound
+  - name: http-office
+    type: http
+    port: 10809
+    listen: 127.0.0.1
+    rule: office-rules           # bound to a sub-rule set
+    users:
+      - username: bob
+        password: bob-pass
+  - name: mixed-lab
+    type: mixed
+    port: 10810
+    users: []                    # explicitly no auth
+  - name: ss-in
+    type: shadowsocks
+    port: 10811
+    listen: 0.0.0.0
+    cipher: 2022-blake3-aes-128-gcm
+    password: "BBBBBBBBBBBBBBBBBBBBBB=="
+  - name: dns-tunnel
+    type: tunnel
+    port: 10853
+    network: [tcp, udp]
+    target: 1.1.1.1:53
+
+proxies:
+  - name: jp-vless
+    type: vless
+    server: jp.example.com
+    port: 443
+    uuid: 0b6a1c55-8d0e-4a6e-9f3b-2c4d6e8f0a1b
+    network: tcp
+    tls: true
+    servername: www.example.com
+    flow: xtls-rprx-vision
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: Z84J2IelR9ch3k8VtlVhhs5ycBUlXA7wHBWcBrjqnAw
+      short-id: 6ba85179e30d4fc2
+  - name: us-hy2
+    type: hysteria2
+    server: us.example.com
+    port: 8443
+    password: hy2-pass
+    sni: us.example.com
+
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies: [jp-vless, us-hy2, DIRECT]
+
+sub-rules:
+  office-rules:
+    - DOMAIN-SUFFIX,corp.example.com,DIRECT
+    - MATCH,Proxy
+
+rules:
+  - IN-USER,alice,us-hy2
+  - IN-NAME,mixed-lab,DIRECT
+  - IN-TYPE,SHADOWSOCKS,jp-vless
+  - IN-PORT,10853,DIRECT
+  - MATCH,Proxy

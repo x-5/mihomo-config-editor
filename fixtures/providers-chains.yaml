@@ -1,0 +1,92 @@
+# Inline providers, dialer-proxy chains (node -> node, provider override),
+# rule providers in every format, and logic / SUB-RULE rules.
+mixed-port: 7890
+mode: rule
+
+proxies:
+  - name: hop-sg
+    type: socks5
+    server: sg.example.com
+    port: 1080
+    udp: true
+  - name: exit-us
+    type: trojan
+    server: us.example.com
+    port: 443
+    password: exit-pass
+    udp: true
+    dialer-proxy: hop-sg          # scenario A: node -> node
+
+proxy-providers:
+  # scenario B2 as the editor compiles it: generated inline provider per chain
+  # managed: chain Streaming via hop-sg
+  __chain_Streaming__via_hop-sg:
+    type: inline
+    override:
+      dialer-proxy: hop-sg
+    payload:
+      - name: exit-us__via_hop-sg
+        type: trojan
+        server: us.example.com
+        port: 443
+        password: exit-pass
+        udp: true
+  local-nodes:
+    type: inline
+    payload:
+      - name: tw-ss
+        type: ss
+        server: tw.example.com
+        port: 8388
+        cipher: chacha20-ietf-poly1305
+        password: tw-pass
+
+proxy-groups:
+  - name: Streaming
+    type: select
+    use: [__chain_Streaming__via_hop-sg]
+    proxies: [DIRECT]
+  - name: Regional
+    type: url-test
+    use: [local-nodes]
+    filter: "(?i)tw"
+    url: https://cp.cloudflare.com/generate_204
+    interval: 600
+  - name: Proxy
+    type: select
+    proxies: [exit-us, Streaming, Regional, DIRECT]
+
+rule-providers:
+  ads:
+    type: inline
+    behavior: domain
+    payload:
+      - '+.doubleclick.net'
+      - '.ads.example.com'
+      - 'tracker.example.net'
+  lan-cidr:
+    type: inline
+    behavior: ipcidr
+    payload:
+      - 192.168.0.0/16
+      - 10.0.0.0/8
+  custom:
+    type: inline
+    behavior: classical
+    payload:
+      - DOMAIN-SUFFIX,netflix.com
+      - DOMAIN-KEYWORD,nflx
+
+sub-rules:
+  udp-rules:
+    - DST-PORT,443,REJECT
+    - MATCH,Proxy
+
+rules:
+  - RULE-SET,ads,REJECT
+  - RULE-SET,lan-cidr,DIRECT,no-resolve
+  - RULE-SET,custom,Streaming
+  - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+  - SUB-RULE,(NETWORK,UDP),udp-rules
+  - OR,((DOMAIN-SUFFIX,example.tw),(DOMAIN-KEYWORD,taiwan)),Regional
+  - MATCH,Proxy

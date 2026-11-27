@@ -1,0 +1,43 @@
+# Minimal working config: one mixed inbound, two nodes, two groups.
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:9090
+
+proxies:
+  - name: hk-ss
+    type: ss
+    server: hk.example.com
+    port: 8388
+    cipher: 2022-blake3-aes-128-gcm
+    password: "AAAAAAAAAAAAAAAAAAAAAA=="
+    udp: true
+  - name: jp-trojan
+    type: trojan
+    server: jp.example.com
+    port: 443
+    password: "example-password"
+    sni: jp.example.com
+    udp: true
+
+proxy-groups:
+  - name: Auto
+    type: url-test
+    proxies: [hk-ss, jp-trojan]
+    url: https://cp.cloudflare.com/generate_204
+    interval: 300
+  - name: Proxy
+    type: select
+    proxies:
+      - Auto
+      - hk-ss
+      - jp-trojan
+      - DIRECT
+
+rules:
+  - DOMAIN-SUFFIX,local,DIRECT
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - DOMAIN-KEYWORD,ads,REJECT
+  - MATCH,Proxy

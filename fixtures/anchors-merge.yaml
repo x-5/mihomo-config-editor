@@ -1,0 +1,44 @@
+# Anchors, aliases and merge keys are common in subscription templates.
+mixed-port: 7890
+mode: rule
+
+x-health: &health
+  url: https://cp.cloudflare.com/generate_204
+  interval: 300
+  lazy: true
+
+x-trojan: &trojan-base
+  type: trojan
+  port: 443
+  udp: true
+  skip-cert-verify: false
+
+proxies:
+  - <<: *trojan-base
+    name: us-1
+    server: us1.example.com
+    password: pw-us-1
+  - <<: *trojan-base
+    name: us-2
+    server: us2.example.com
+    password: pw-us-2
+    port: 8443 # local override of the merged value
+
+proxy-groups:
+  - name: US-Auto
+    type: url-test
+    <<: *health
+    proxies: &us-nodes
+      - us-1
+      - us-2
+  - name: US-Fallback
+    type: fallback
+    <<: *health
+    proxies: *us-nodes
+  - name: Proxy
+    type: select
+    proxies: [US-Auto, US-Fallback, DIRECT]
+
+rules:
+  - DOMAIN-SUFFIX,example.org,US-Auto
+  - MATCH,Proxy

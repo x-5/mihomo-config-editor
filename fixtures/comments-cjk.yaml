@@ -1,0 +1,47 @@
+# 代理配置：注释、中文名称、引号与流式写法都必须原样保留
+mixed-port: 7890   # 混合端口
+allow-lan: true
+bind-address: "*"
+lan-allowed-ips: ['192.168.0.0/16', "10.0.0.0/8"]
+mode: rule
+log-level: warning
+
+proxies:
+  # 香港节点
+  - {name: "🇭🇰 香港 01", type: ss, server: hk01.example.com, port: 8388, cipher: aes-128-gcm, password: "密码-01", udp: true}
+  # 日本节点
+  - name: '🇯🇵 日本 01'
+    type: vmess
+    server: jp01.example.com
+    port: 443
+    uuid: 6f0a2d7c-3b1e-4c5a-9d8f-1a2b3c4d5e6f
+    alterId: 0
+    cipher: auto
+    tls: true
+    network: ws
+    ws-opts:
+      path: "/ray"
+      headers:
+        Host: jp01.example.com
+
+proxy-groups:
+  - name: 节点选择
+    type: select
+    proxies:
+      - 自动选择   # 先自动
+      - "🇭🇰 香港 01"
+      - '🇯🇵 日本 01'
+      - DIRECT
+  - name: 自动选择
+    type: url-test
+    proxies: ["🇭🇰 香港 01", '🇯🇵 日本 01']
+    url: 'https://cp.cloudflare.com/generate_204'
+    interval: 300
+    tolerance: 50
+
+
+rules:
+  - DOMAIN-SUFFIX,cn,DIRECT          # 国内域名直连
+  - DOMAIN-KEYWORD,baidu,DIRECT
+  - 'MATCH,节点选择'
+# 文件结尾注释
