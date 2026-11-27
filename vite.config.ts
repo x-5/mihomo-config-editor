@@ -19,5 +19,7 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',
+    // CI runners are several times slower than a laptop; mihomo -t runs add up.
+    testTimeout: 30_000,
   },
 });

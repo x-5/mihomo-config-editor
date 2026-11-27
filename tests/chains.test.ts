@@ -70,7 +70,7 @@ describe('P2 gate: golden compile output per scenario', () => {
     const errors = snapshot(out).diagnostics.filter((d) => d.severity === 'error');
     expect(errors).toEqual([]);
     if (MIHOMO) expect(mihomoTest(out)).toBeNull();
-  });
+  }, 60_000);
 });
 
 describe('P2: chains are reversible', () => {
@@ -85,7 +85,7 @@ describe('P2: chains are reversible', () => {
     expect(chained).not.toBe(text);
     expect(links(chained)).toContain(`group:${group} via ${up}`);
     expect(runCommand(chained, { op: 'chainGroup', group, upstream: null })).toBe(text);
-  });
+  }, 30_000);
 
   it('an upstream inside the group is refused', () => {
     expect(() => runCommand(readFixture('chain-inline-shared.yaml'), { op: 'chainGroup', group: 'HK-Chained', upstream: 'hk-1' })).toThrow(/member/);
@@ -137,7 +137,7 @@ describe('P2: chains are reversible', () => {
       expect(errors, `step ${i}`).toEqual([]);
       if (MIHOMO) expect(mihomoTest(text), `step ${i}`).toBeNull();
     }
-  });
+  }, 120_000);
 });
 
 // ------------------------------------------------------- runtime check
