@@ -1,0 +1,8 @@
+# Must be flagged as E-FORMAT.
+mixed-port: 7890
+proxies:
+  - {name: a, type: socks5, server: 192.0.2.1, port: 1080}
+  - {name: b, type: socks5, server: 192.0.2.2, port: 1080}
+  - {name: c, type: ss, server: 192.0.2.3, port: 8388, cipher: 2022-blake3-aes-128-gcm, password: short}
+rules:
+  - MATCH,c

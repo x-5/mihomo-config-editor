@@ -1,0 +1,10 @@
+# Must be flagged as E-EMPTY-FALLBACK.
+mixed-port: 7890
+proxies:
+  - {name: a, type: socks5, server: 192.0.2.1, port: 1080}
+  - {name: b, type: socks5, server: 192.0.2.2, port: 1080}
+proxy-groups:
+  - {name: H, type: select, proxies: [a]}
+  - {name: G, type: select, proxies: [b], empty-fallback: H}
+rules:
+  - MATCH,G

@@ -1,0 +1,8 @@
+# Must be flagged as E-RULE-SYNTAX.
+mixed-port: 7890
+proxies:
+  - {name: a, type: socks5, server: 192.0.2.1, port: 1080}
+  - {name: b, type: socks5, server: 192.0.2.2, port: 1080}
+rules:
+  - AND,((NETWORK,UDP),(DST-PORT,443),REJECT
+  - MATCH,a

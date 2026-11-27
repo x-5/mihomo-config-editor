@@ -1,0 +1,9 @@
+# Must be flagged as E-GROUP-EMPTY.
+mixed-port: 7890
+proxies:
+  - {name: a, type: socks5, server: 192.0.2.1, port: 1080}
+  - {name: b, type: socks5, server: 192.0.2.2, port: 1080}
+proxy-groups:
+  - {name: G, type: select}
+rules:
+  - MATCH,G

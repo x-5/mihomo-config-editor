@@ -14,11 +14,16 @@ import {
   Sun,
   Globe,
   Boxes,
+  Undo2,
+  Redo2,
 } from 'lucide-react';
-import { exportConfig, hasErrors, topLevelEntries } from './core/document';
+import { exportConfig, topLevelEntries } from './core/document';
 import { MODULES, type ModuleId } from './core/modules';
 import { useEditor, type ViewId } from './state/store';
 import { Overview } from './components/Overview';
+import { EntityDrawer } from './components/EntityDrawer';
+import { GroupsView, InboundsView, OutboundsView } from './views/Views';
+import { RulesView } from './views/RulesView';
 import { copyText, downloadText, readFileText } from './lib/download';
 import { cn } from './lib/cn';
 import { SAMPLES } from './samples';
@@ -28,17 +33,17 @@ const SourcePane = lazy(() => import('./components/SourcePane').then((m) => ({ d
 
 const NAV: { id: ViewId; label: string; icon: typeof Server; phase?: string }[] = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
-  { id: 'inbounds', label: 'Inbounds', icon: Server, phase: 'P1' },
-  { id: 'outbounds', label: 'Outbounds', icon: Share2, phase: 'P1' },
-  { id: 'groups', label: 'Groups', icon: Boxes, phase: 'P1' },
-  { id: 'rules', label: 'Rules', icon: ListOrdered, phase: 'P1' },
-  { id: 'dns', label: 'DNS', icon: Globe, phase: 'P1' },
-  { id: 'advanced', label: 'Advanced', icon: Settings2, phase: 'P1' },
+  { id: 'inbounds', label: 'Inbounds', icon: Server },
+  { id: 'outbounds', label: 'Outbounds', icon: Share2 },
+  { id: 'groups', label: 'Groups', icon: Boxes },
+  { id: 'rules', label: 'Rules', icon: ListOrdered },
+  { id: 'dns', label: 'DNS', icon: Globe, phase: 'later' },
+  { id: 'advanced', label: 'Advanced', icon: Settings2, phase: 'later' },
   { id: 'topology', label: 'Topology', icon: Network, phase: 'P3' },
 ];
 
 export function App() {
-  const { parsed, fileName, view, setView, load } = useEditor();
+  const { parsed, fileName, view, setView, load, diagnostics, undo, redo, past, future, selection } = useEditor();
   const [dark, setDark] = useState(() => {
     try {
       const saved = localStorage.getItem('mihomo-editor:theme');
@@ -69,13 +74,29 @@ export function App() {
     return () => clearTimeout(t);
   }, [toast]);
 
+  // Undo / redo outside text fields (Monaco and inputs keep their own undo).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.closest('.monaco-editor') || t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement)) return;
+      const mod = e.metaKey || e.ctrlKey;
+      if (!mod || e.key.toLowerCase() !== 'z' && e.key.toLowerCase() !== 'y') return;
+      e.preventDefault();
+      if (e.key.toLowerCase() === 'y' || e.shiftKey) redo();
+      else undo();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [undo, redo]);
+
   const openFile = async (file: File) => {
     load(await readFileText(file), file.name);
     setToast(`Loaded ${file.name}`);
   };
 
+  const errorCountEarly = diagnostics.filter((d) => d.severity === 'error').length;
   const doExport = async (kind: 'copy' | 'download', force = false) => {
-    if (!force && hasErrors(parsed)) {
+    if (!force && errorCountEarly > 0) {
       setConfirmExport(kind);
       return;
     }
@@ -88,7 +109,7 @@ export function App() {
     }
   };
 
-  const errorCount = parsed.diagnostics.filter((d) => d.severity === 'error').length;
+  const errorCount = diagnostics.filter((d) => d.severity === 'error').length;
   const empty = parsed.text.length === 0;
 
   return (
@@ -150,6 +171,26 @@ export function App() {
             e.target.value = '';
           }}
         />
+        <div className="ml-2 flex items-center gap-1">
+          <button
+            className="grid size-9 place-items-center rounded-md text-[var(--muted)] hover:text-[var(--ink)] disabled:opacity-30"
+            onClick={undo}
+            disabled={past.length === 0}
+            aria-label="Undo"
+            title={past.length ? `Undo ${past[past.length - 1]!.label} (Ctrl+Z)` : 'Nothing to undo'}
+          >
+            <Undo2 className="size-4" />
+          </button>
+          <button
+            className="grid size-9 place-items-center rounded-md text-[var(--muted)] hover:text-[var(--ink)] disabled:opacity-30"
+            onClick={redo}
+            disabled={future.length === 0}
+            aria-label="Redo"
+            title={future.length ? `Redo ${future[future.length - 1]!.label} (Ctrl+Shift+Z)` : 'Nothing to redo'}
+          >
+            <Redo2 className="size-4" />
+          </button>
+        </div>
         <div className="ml-auto flex items-center gap-2">
           {errorCount > 0 && (
             <span className="rounded-full bg-red-500/15 px-2.5 py-1 text-xs text-red-500">
@@ -198,9 +239,26 @@ export function App() {
           ))}
         </nav>
         <main className="min-h-0 flex-1 overflow-y-auto">
-          {view === 'overview' ? <Overview /> : <ModulePlaceholder view={view} />}
+          {view === 'overview' ? (
+            <Overview />
+          ) : view === 'inbounds' ? (
+            <InboundsView onToast={setToast} />
+          ) : view === 'outbounds' ? (
+            <OutboundsView onToast={setToast} />
+          ) : view === 'groups' ? (
+            <GroupsView onToast={setToast} />
+          ) : view === 'rules' ? (
+            <RulesView onToast={setToast} />
+          ) : (
+            <ModulePlaceholder view={view} />
+          )}
         </main>
-        <div className="h-[45vh] min-h-0 md:h-auto md:w-[46%] md:max-w-[820px]">
+        {selection && (
+          <div className="fixed inset-0 z-30 md:static md:z-auto md:h-auto">
+            <EntityDrawer onToast={setToast} />
+          </div>
+        )}
+        <div className={cn('h-[45vh] min-h-0 md:h-auto', selection ? 'md:w-[34%] md:max-w-[640px]' : 'md:w-[46%] md:max-w-[820px]')}>
           <Suspense
             fallback={<div className="grid h-full place-items-center border-l border-[var(--line)] text-[var(--muted)]">Loading editor…</div>}
           >
@@ -348,7 +406,7 @@ function ModulePlaceholder({ view }: { view: ViewId }) {
   const mod = VIEW_MODULE[view];
   const keys = useMemo(() => topLevelEntries(parsed).filter((e) => e.module === mod), [parsed, mod]);
   const label = NAV.find((n) => n.id === view)?.label ?? view;
-  const phase = mod ? MODULES[mod].phase : 'P3';
+  const phase = view === 'topology' ? 'P3' : mod === 'dns' || mod === 'advanced' ? 'a later phase' : mod ? MODULES[mod].phase : 'P3';
   return (
     <div className="mx-auto max-w-3xl p-6">
       <h1 className="text-2xl font-semibold tracking-tight">{label}</h1>

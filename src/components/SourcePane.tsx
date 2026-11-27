@@ -7,7 +7,7 @@ import { cn } from '../lib/cn';
 type CodeEditor = Parameters<OnMount>[0];
 
 export function SourcePane({ dark }: { dark: boolean }) {
-  const { parsed, baseline, paneTab, setPaneTab, setText, revealLine } = useEditor();
+  const { parsed, diagnostics, baseline, paneTab, setPaneTab, setText, revealLine } = useEditor();
   const editorRef = useRef<CodeEditor | null>(null);
   const changed = baseline !== parsed.text;
 
@@ -18,8 +18,8 @@ export function SourcePane({ dark }: { dark: boolean }) {
     monaco.editor.setModelMarkers(
       model,
       'mihomo',
-      parsed.diagnostics
-        .filter((d) => d.line)
+      diagnostics
+        .filter((d) => d.line && d.line <= model.getLineCount())
         .map((d) => ({
           severity: d.severity === 'error' ? monaco.MarkerSeverity.Error : monaco.MarkerSeverity.Warning,
           message: `${d.code}: ${d.message}`,
@@ -29,7 +29,7 @@ export function SourcePane({ dark }: { dark: boolean }) {
           endColumn: model.getLineMaxColumn(d.line!),
         })),
     );
-  }, [parsed]);
+  }, [parsed, diagnostics]);
 
   useEffect(() => {
     const ed = editorRef.current;

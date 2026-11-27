@@ -6,12 +6,21 @@ import { useEditor } from '../state/store';
 import { cn } from '../lib/cn';
 
 export function Overview() {
-  const { parsed, reveal, setView } = useEditor();
+  const { parsed, reveal, setView, diagnostics, select } = useEditor();
   const entries = useMemo(() => topLevelEntries(parsed), [parsed]);
   const summary = useMemo(() => summarize(parsed), [parsed]);
   const stats = useMemo(() => astStats(parsed), [parsed]);
-  const errors = parsed.diagnostics.filter((d) => d.severity === 'error');
-  const warnings = parsed.diagnostics.filter((d) => d.severity === 'warning');
+  const errors = diagnostics.filter((d) => d.severity === 'error');
+  const warnings = diagnostics.filter((d) => d.severity === 'warning');
+  const open = (d: (typeof diagnostics)[number]) => {
+    const r = d.ref;
+    if (r && r.kind !== 'rule' && r.kind !== 'global') {
+      setView(r.kind === 'proxy' || r.kind === 'provider' ? 'outbounds' : r.kind === 'group' ? 'groups' : r.kind === 'listener' ? 'inbounds' : 'rules');
+      select(r.kind, r.name, d.field);
+    } else if (r?.kind === 'rule') setView('rules');
+    else if (r?.kind === 'global') setView('inbounds');
+    if (d.line) reveal(d.line, d.col);
+  };
   const preserved = entries.filter((e) => e.module === 'preserved');
 
   const tiles = summary
@@ -45,19 +54,19 @@ export function Overview() {
               <AlertCircle className="size-4 text-red-500" aria-hidden />
             )}
             <h2 className="font-medium">
-              {errors.length === 0 ? 'YAML parses cleanly' : errors.length === 1 ? '1 error blocks export' : `${errors.length} errors block export`}
+              {errors.length === 0 ? (warnings.length ? `No errors · ${warnings.length} warning${warnings.length > 1 ? 's' : ''}` : 'No errors found') : errors.length === 1 ? '1 error blocks export' : `${errors.length} errors block export`}
             </h2>
             <span className="ml-auto text-xs text-[var(--muted)]">
-              Semantic and graph checks arrive in P1 and P2
+              YAML, schema, reference and rule checks · chain checks arrive in P2
             </span>
           </div>
-          {parsed.diagnostics.length > 0 && (
-            <ul className="divide-y divide-[var(--line)]">
+          {diagnostics.length > 0 && (
+            <ul className="max-h-96 divide-y divide-[var(--line)] overflow-y-auto">
               {[...errors, ...warnings].map((d, i) => (
                 <li key={i}>
                   <button
                     className="flex w-full items-start gap-3 px-4 py-2.5 text-left hover:bg-[var(--line)]/40"
-                    onClick={() => d.line && reveal(d.line, d.col)}
+                    onClick={() => open(d)}
                   >
                     {d.severity === 'error' ? (
                       <AlertCircle className="mt-0.5 size-4 shrink-0 text-red-500" aria-label="Error" />

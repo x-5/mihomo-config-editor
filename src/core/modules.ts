@@ -25,8 +25,8 @@ export const MODULES: Record<ModuleId, ModuleInfo> = {
   outbounds: { id: 'outbounds', label: 'Outbounds', phase: 'P1' },
   groups: { id: 'groups', label: 'Groups', phase: 'P1' },
   rules: { id: 'rules', label: 'Rules', phase: 'P1' },
-  dns: { id: 'dns', label: 'DNS', phase: 'P1' },
-  advanced: { id: 'advanced', label: 'Advanced', phase: 'P1' },
+  dns: { id: 'dns', label: 'DNS', phase: '—' },
+  advanced: { id: 'advanced', label: 'Advanced', phase: '—' },
   preserved: { id: 'preserved', label: 'Preserved as-is', phase: '—' },
 };
 

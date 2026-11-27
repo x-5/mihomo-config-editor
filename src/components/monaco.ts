@@ -1,11 +1,12 @@
 import * as monaco from './monacoEntry';
-import EditorWorker from '@monaco/editor/editor.worker.js?worker';
 import { loader } from '@monaco-editor/react';
 
 // Bundle Monaco locally instead of letting @monaco-editor/react pull it from a
 // CDN: the app must work offline and never contact third parties.
+// `new Worker(new URL(...))` works the same in dev and in the build; a
+// `?worker` import of a dependency breaks under Vite's dev pre-bundling.
 self.MonacoEnvironment = {
-  getWorker: () => new EditorWorker(),
+  getWorker: () => new Worker(new URL('./editor.worker.ts', import.meta.url), { type: 'module' }),
 };
 // The subset entry exposes the same `editor` and `languages` namespaces.
 loader.config({ monaco: monaco as unknown as typeof import('monaco-editor') });
