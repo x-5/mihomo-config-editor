@@ -302,6 +302,37 @@ export class Patch {
     this.replaceScalars([{ node: pair.key, value: to }]);
   }
 
+  /** Insert a `# text` comment line directly above the key at path. */
+  insertCommentAbove(path: Path, text: string): void {
+    const parent = this.container(path);
+    if (!isMap(parent)) throw new PatchError(`${fmtPath(path.slice(0, -1))} is not a mapping`);
+    const pair = ownPair(parent, String(path[path.length - 1]));
+    if (!pair) throw new PatchError(`no key ${fmtPath(path)}`);
+    const k = (pair.key as YamlNode).range![0];
+    const ls = lineStart(this.body, k);
+    const indent = this.body.slice(ls, k);
+    if (indent.trim() !== '') throw new PatchError('cannot comment a key that shares its line');
+    this.apply([{ start: ls, end: ls, text: `${indent}# ${text}${this.eol}` }]);
+  }
+
+  /** Remove comment lines directly above the key at path that match re. */
+  removeCommentAbove(path: Path, re: RegExp): void {
+    const parent = this.container(path);
+    if (!isMap(parent)) return;
+    const pair = ownPair(parent, String(path[path.length - 1]));
+    if (!pair) return;
+    const edits: Edit[] = [];
+    let cur = lineStart(this.body, (pair.key as YamlNode).range![0]);
+    while (cur > 0) {
+      const prev = lineStart(this.body, cur - 1);
+      const line = this.body.slice(prev, cur).trim();
+      if (!line.startsWith('#')) break;
+      if (re.test(line)) edits.push({ start: prev, end: cur, text: '' });
+      cur = prev;
+    }
+    if (edits.length) this.apply(edits);
+  }
+
   // --------------------------------------------------------------- helpers
 
   private sourceOf(n: YamlNode): string {
@@ -469,7 +500,12 @@ export class Patch {
     const ls = lineStart(this.body, firstKey.range![0]);
     const col = firstKey.range![0] - ls;
     const indent = ' '.repeat(col);
-    const rendered = indentBlock(dumpValue({ [key]: value }, this.indentUnit), indent, this.eol);
+    // Short scalar lists follow the item's style: flow when a sibling list is flow.
+    const flowSibling = parent.items.some((it) => isPair(it) && isSeq(it.value) && it.value.flow);
+    const rendered =
+      flowSibling && Array.isArray(value) && isScalarList(value)
+        ? `${indent}${this.formatScalar(key, null, false)}: ${renderFlow(value)}${this.eol}`
+        : indentBlock(dumpValue({ [key]: value }, this.indentUnit), indent, this.eol);
     const last = parent.items[parent.items.length - 1]!;
     const at = lineEndInclusive(this.body, this.valueEnd(last));
     const needsEol = at === this.body.length && !this.body.endsWith('\n');

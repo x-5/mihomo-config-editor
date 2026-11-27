@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { runCommand, type Command } from '../src/core/commands';
 import { snapshot } from '../src/state/store';
 import type { IR } from '../src/core/ir';
-import { changedLines, mihomoTest, plain, renamePolicyPlain, setIn, MIHOMO } from './helpers';
+import { changedLines, mihomoTest, plain, renamePolicyPlain, resyncPlain, setIn, MIHOMO } from './helpers';
 import { loadManifest, readFixture } from './fixtures';
 
 /**
@@ -34,6 +34,8 @@ const free = (ir: IR, start: number) => {
   while (used.has(p)) p++;
   return p;
 };
+// Providers the user owns (the chain compiler's are renamed through their chain).
+const userProviders = (ir: IR) => ir.providers.filter((p) => !p.name.startsWith('__chain_'));
 const editable = (ir: IR) => ir.proxies.filter((p) => !p.isAlias);
 // Groups whose member list is their own (not an anchor others alias, not an alias).
 const realGroups = (ir: IR) => ir.groups.filter((g) => !g.isAlias && Array.isArray(g.value['proxies']) && !g.shared['proxies']);
@@ -266,9 +268,9 @@ function steps(round: number): Step[] {
     },
     {
       name: 'rename provider',
-      cmd: (ir) => (ir.providers[0] ? { op: 'rename', kind: 'provider', from: ir.providers[0].name, to: `${ir.providers[0].name}-${tag}` } : null),
+      cmd: (ir) => (userProviders(ir)[0] ? { op: 'rename', kind: 'provider', from: userProviders(ir)[0]!.name, to: `${userProviders(ir)[0]!.name}-${tag}` } : null),
       expect: (js, ir) => {
-        const from = ir.providers[0]!.name;
+        const from = userProviders(ir)[0]!.name;
         const to = `${from}-${tag}`;
         const pp = js['proxy-providers'] as Js;
         const renamed: Js = {};
@@ -323,9 +325,12 @@ describe('P1 gate: scripted edit suite', () => {
         if (!cmd) continue;
         const before = plain(text);
         const next = runCommand(text, cmd);
+        if (process.env.DUMP && `${round}:${step.name}` === process.env.DUMP) console.log(text + "\n=====\n" + next);
         const label = `${file} round ${round}: ${step.name}`;
-        expect(plain(next), label).toEqual(step.expect(before, snap.ir));
-        const bound = typeof step.maxLines === 'number' ? step.maxLines : step.maxLines(snap.ir);
+        expect(plain(next), label).toEqual(resyncPlain(step.expect(before, snap.ir)));
+        // Chain clones re-sync from their source nodes: each may add one changed line pair.
+        const clones = [...snap.chains.managed.values()].reduce((n, m) => n + m.clones.size, 0);
+        const bound = (typeof step.maxLines === 'number' ? step.maxLines : step.maxLines(snap.ir)) + 2 * clones;
         expect(changedLines(text, next), `${label}: changed lines`).toBeLessThanOrEqual(bound);
         const errs = snapshot(next)
           .diagnostics.filter((d) => d.severity === 'error')

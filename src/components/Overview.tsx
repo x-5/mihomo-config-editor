@@ -1,17 +1,19 @@
 import { useMemo } from 'react';
-import { AlertCircle, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { AlertCircle, CheckCircle2 } from 'lucide-react';
+import { DiagList } from './ui';
 import { astStats, summarize, topLevelEntries } from '../core/document';
 import { MODULES } from '../core/modules';
 import { useEditor } from '../state/store';
 import { cn } from '../lib/cn';
 
 export function Overview() {
-  const { parsed, reveal, setView, diagnostics, select } = useEditor();
+  const { parsed, reveal, setView, diagnostics, select, apply } = useEditor();
   const entries = useMemo(() => topLevelEntries(parsed), [parsed]);
   const summary = useMemo(() => summarize(parsed), [parsed]);
   const stats = useMemo(() => astStats(parsed), [parsed]);
   const errors = diagnostics.filter((d) => d.severity === 'error');
   const warnings = diagnostics.filter((d) => d.severity === 'warning');
+  const notices = diagnostics.filter((d) => d.severity === 'info');
   const open = (d: (typeof diagnostics)[number]) => {
     const r = d.ref;
     if (r && r.kind !== 'rule' && r.kind !== 'global') {
@@ -57,29 +59,20 @@ export function Overview() {
               {errors.length === 0 ? (warnings.length ? `No errors · ${warnings.length} warning${warnings.length > 1 ? 's' : ''}` : 'No errors found') : errors.length === 1 ? '1 error blocks export' : `${errors.length} errors block export`}
             </h2>
             <span className="ml-auto text-xs text-[var(--muted)]">
-              YAML, schema, reference and rule checks · chain checks arrive in P2
+              YAML, schema, reference, rule and chain checks
             </span>
           </div>
           {diagnostics.length > 0 && (
-            <ul className="max-h-96 divide-y divide-[var(--line)] overflow-y-auto">
-              {[...errors, ...warnings].map((d, i) => (
-                <li key={i}>
-                  <button
-                    className="flex w-full items-start gap-3 px-4 py-2.5 text-left hover:bg-[var(--line)]/40"
-                    onClick={() => open(d)}
-                  >
-                    {d.severity === 'error' ? (
-                      <AlertCircle className="mt-0.5 size-4 shrink-0 text-red-500" aria-label="Error" />
-                    ) : (
-                      <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-500" aria-label="Warning" />
-                    )}
-                    <span className="font-mono text-xs text-[var(--muted)]">{d.code}</span>
-                    <span className="flex-1">{d.message}</span>
-                    {d.line && <span className="whitespace-nowrap text-xs text-[var(--muted)]">line {d.line}</span>}
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <div className="max-h-96 overflow-y-auto p-2">
+              <DiagList
+                diags={[...errors, ...warnings, ...notices]}
+                onClick={open}
+                onFix={(d) => {
+                  const e = apply(d.quickFix!.command);
+                  if (e) window.alert(e);
+                }}
+              />
+            </div>
           )}
         </section>
       )}

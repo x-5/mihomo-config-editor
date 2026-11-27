@@ -1,0 +1,53 @@
+# Scenario B1: groups fed by providers. "airport" feeds two groups, so
+# chaining one of them needs a managed copy; "backup" feeds only one group.
+mixed-port: 7890
+mode: rule
+
+proxies:
+  - name: hop
+    type: socks5
+    server: 192.0.2.20
+    port: 1080
+    udp: true
+
+proxy-providers:
+  airport:
+    type: http
+    url: https://sub.example.com/airport.yaml
+    path: ./proxy_providers/airport.yaml
+    interval: 3600
+    health-check:
+      enable: false
+  backup:
+    type: http
+    url: https://sub.example.com/backup.yaml
+    path: ./proxy_providers/backup.yaml
+    interval: 86400
+  # managed: copy of airport for chain Streaming via hop
+  airport__via_hop:
+    type: http
+    url: https://sub.example.com/airport.yaml
+    path: ./proxy_providers/airport__via_hop.yaml
+    interval: 3600
+    health-check:
+      enable: false
+    override:
+      dialer-proxy: hop
+
+proxy-groups:
+  - name: Streaming
+    type: select
+    use: [airport__via_hop]
+  - name: Airport-All
+    type: select
+    use: [airport]
+  - name: Backup
+    type: select
+    use: [backup]
+  - name: Proxy
+    type: select
+    proxies: [Streaming, Airport-All, Backup, hop, DIRECT]
+
+rules:
+  - DOMAIN-SUFFIX,netflix.com,Streaming
+  - MATCH,Proxy

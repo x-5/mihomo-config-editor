@@ -43,7 +43,7 @@ const NAV: { id: ViewId; label: string; icon: typeof Server; phase?: string }[] 
 ];
 
 export function App() {
-  const { parsed, fileName, view, setView, load, diagnostics, undo, redo, past, future, selection } = useEditor();
+  const { parsed, fileName, view, setView, load, diagnostics, undo, redo, past, future, selection, apply } = useEditor();
   const [dark, setDark] = useState(() => {
     try {
       const saved = localStorage.getItem('mihomo-editor:theme');
@@ -100,7 +100,9 @@ export function App() {
       setConfirmExport(kind);
       return;
     }
-    const text = exportConfig(parsed);
+    // Chain clones are re-synced from their source nodes before every export.
+    apply({ op: 'resync', label: 'Re-sync chain clones' });
+    const text = exportConfig(useEditor.getState().parsed);
     if (kind === 'download') {
       downloadText(text, fileName.endsWith('.yml') || fileName.endsWith('.yaml') ? fileName : 'config.yaml');
       setToast('Downloaded');

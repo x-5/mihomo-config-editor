@@ -91,6 +91,34 @@ export function renamePolicyPlain(js: Record<string, unknown>, from: string, to:
   if (Array.isArray(out['rules'])) out['rules'] = out['rules'].map(fixRule);
   const sub = out['sub-rules'] as Record<string, unknown[]> | undefined;
   if (sub) for (const k of Object.keys(sub)) sub[k] = (sub[k] ?? []).map(fixRule);
+  // Names the chain compiler owns follow the rename.
+  const pp = out['proxy-providers'] as Record<string, Record<string, unknown>> | undefined;
+  if (pp) {
+    const renamed: Record<string, Record<string, unknown>> = {};
+    const keyMap = new Map<string, string>();
+    for (const [k, v] of Object.entries(pp)) {
+      const m = /^__chain_(.+)__via_(.+)$/.exec(k);
+      let nk = k;
+      if (m) {
+        const g = m[1] === from ? to : m[1]!;
+        const u = m[2] === from ? to : m[2]!;
+        nk = `__chain_${g}__via_${u}`;
+        if (Array.isArray(v['payload'])) {
+          v['payload'] = (v['payload'] as Record<string, unknown>[]).map((c) => {
+            const cm = /^(.+)__via_(.+)$/.exec(String(c['name']));
+            if (!cm) return c;
+            return { ...c, name: `${cm[1] === from ? to : cm[1]}__via_${cm[2] === from ? to : cm[2]}` };
+          });
+        }
+      }
+      keyMap.set(k, nk);
+      renamed[nk] = v;
+    }
+    out['proxy-providers'] = renamed;
+    for (const g of (out['proxy-groups'] as Record<string, unknown>[] | undefined) ?? []) {
+      if (Array.isArray(g['use'])) g['use'] = (g['use'] as string[]).map((u) => keyMap.get(u) ?? u);
+    }
+  }
   return out;
 }
 
@@ -104,5 +132,24 @@ export function setIn(js: Record<string, unknown>, path: (string | number)[], va
   const last = path[path.length - 1]!;
   if (value === undefined) delete cur[last];
   else cur[last] = value;
+  return out;
+}
+
+/** Mirror of the compiler's clone re-sync on a plain config (for expectations). */
+export function resyncPlain(js: Record<string, unknown>): Record<string, unknown> {
+  const out = structuredClone(js);
+  const proxies = new Map(((out['proxies'] as Record<string, unknown>[] | undefined) ?? []).map((p) => [p['name'] as string, p]));
+  for (const [name, pr] of Object.entries((out['proxy-providers'] as Record<string, Record<string, unknown>> | undefined) ?? {})) {
+    const m = /^__chain_.+__via_(.+)$/.exec(name);
+    if (!m || !Array.isArray(pr['payload'])) continue;
+    pr['payload'] = (pr['payload'] as Record<string, unknown>[]).map((c) => {
+      const cn = String(c['name']);
+      const suffix = `__via_${m[1]}`;
+      const src = cn.endsWith(suffix) ? proxies.get(cn.slice(0, -suffix.length)) : undefined;
+      if (!src) return c;
+      const { 'dialer-proxy': _d, ...rest } = structuredClone(src);
+      return { ...rest, name: cn };
+    });
+  }
   return out;
 }

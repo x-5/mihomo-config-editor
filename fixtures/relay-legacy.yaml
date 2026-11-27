@@ -1,0 +1,31 @@
+# Legacy relay group: mihomo removed type: relay; the editor migrates it.
+mixed-port: 7890
+mode: rule
+
+proxies:
+  - name: entry
+    type: socks5
+    server: 192.0.2.40
+    port: 1080
+  - name: middle
+    type: trojan
+    server: middle.example.com
+    port: 443
+    password: middle-pass
+  - name: exit
+    type: ss
+    server: exit.example.com
+    port: 8388
+    cipher: aes-256-gcm
+    password: exit-pass
+
+proxy-groups:
+  - name: Relay
+    type: relay
+    proxies: [entry, middle, exit]
+  - name: Proxy
+    type: select
+    proxies: [Relay, DIRECT]
+
+rules:
+  - MATCH,Proxy

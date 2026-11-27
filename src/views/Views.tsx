@@ -5,6 +5,7 @@ import { asList, policyNames } from '../core/ir';
 import { GLOBAL_INBOUND_FIELDS, PROXY_TYPES } from '../core/schema';
 import { EntityTable, uniqueName } from '../components/EntityTable';
 import { Field, Pill, SectionCard } from '../components/ui';
+import { ChainsPanel } from './ChainsPanel';
 
 type Toast = (msg: string) => void;
 
@@ -99,7 +100,7 @@ export function InboundsView({ onToast }: { onToast: Toast }) {
 // --------------------------------------------------------------- outbounds
 
 export function OutboundsView({ onToast }: { onToast: Toast }) {
-  const { ir, select } = useEditor();
+  const { ir, select, chains } = useEditor();
   const run = useRun(onToast);
   const usage = useMemo(() => {
     const m = new Map<string, number>();
@@ -111,7 +112,7 @@ export function OutboundsView({ onToast }: { onToast: Toast }) {
     return m;
   }, [ir]);
   return (
-    <Page title="Outbounds" intro="Proxy nodes and the providers that supply more of them. Dialer-proxy chains get their own editor in P2.">
+    <Page title="Outbounds" intro="Proxy nodes, the providers that supply more of them, and the chains that dial one through another.">
       <EntityTable
         title="Proxies"
         kind="proxy"
@@ -140,6 +141,7 @@ export function OutboundsView({ onToast }: { onToast: Toast }) {
           { label: 'Used by', cell: (e) => <span className="tabular-nums">{usage.get(e.name) ?? 0}</span>, className: 'text-right' },
         ]}
       />
+      <ChainsPanel onToast={onToast} />
       <EntityTable
         title="Proxy providers"
         kind="provider"
@@ -160,7 +162,15 @@ export function OutboundsView({ onToast }: { onToast: Toast }) {
           }
         }}
         columns={[
-          { label: 'Type', cell: (e) => <Pill>{String(e.value['type'] ?? '?')}</Pill> },
+          {
+            label: 'Type',
+            cell: (e) => (
+              <span className="flex gap-1">
+                <Pill>{String(e.value['type'] ?? '?')}</Pill>
+                {chains.managed.has(e.name) && <Pill tone="accent">managed</Pill>}
+              </span>
+            ),
+          },
           {
             label: 'Source',
             cell: (e) =>

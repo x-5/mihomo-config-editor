@@ -1,0 +1,43 @@
+# Scenario A: node -> node chains, two and three hops.
+mixed-port: 7890
+mode: rule
+
+proxies:
+  - name: hop-1
+    type: socks5
+    server: 192.0.2.10
+    port: 1080
+    udp: true
+  - name: hop-2
+    type: trojan
+    server: hop2.example.com
+    port: 443
+    password: hop2-pass
+    udp: true
+    dialer-proxy: hop-1   # two hops: hop-2 -> hop-1
+  - name: exit-jp
+    type: ss
+    server: jp.example.com
+    port: 8388
+    cipher: aes-128-gcm
+    password: jp-pass
+    udp: true
+    dialer-proxy: hop-2   # three hops: exit-jp -> hop-2 -> hop-1
+  - name: exit-us
+    type: vless
+    server: us.example.com
+    port: 443
+    uuid: 2b5a7c3e-0f4d-4c1a-9b8e-6d2f1a3c4b5e
+    tls: true
+    servername: us.example.com
+    udp: true
+    dialer-proxy: hop-1
+
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies: [exit-jp, exit-us, hop-1, DIRECT]
+
+rules:
+  - DOMAIN-SUFFIX,jp,exit-jp
+  - MATCH,Proxy

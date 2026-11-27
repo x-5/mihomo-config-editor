@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { AlertCircle, AlertTriangle, ArrowDown, ArrowUp, Eye, EyeOff, Plus, X } from 'lucide-react';
+import { AlertCircle, AlertTriangle, ArrowDown, ArrowUp, Eye, EyeOff, Info, Plus, Wrench, X } from 'lucide-react';
 import type { FieldDef } from '../core/schema';
 import type { Diagnostic } from '../core/diagnostics';
 import { cn } from '../lib/cn';
@@ -59,28 +59,36 @@ export function SectionCard({ title, actions, children, subtitle }: { title: str
 
 export function DiagIcon({ diags }: { diags: Diagnostic[] }) {
   if (diags.some((d) => d.severity === 'error')) return <AlertCircle className="size-4 shrink-0 text-red-500" aria-label="Has errors" />;
-  if (diags.length) return <AlertTriangle className="size-4 shrink-0 text-amber-500" aria-label="Has warnings" />;
+  if (diags.some((d) => d.severity === 'warning')) return <AlertTriangle className="size-4 shrink-0 text-amber-500" aria-label="Has warnings" />;
+  if (diags.length) return <Info className="size-4 shrink-0 text-sky-500" aria-label="Has notices" />;
   return null;
 }
 
-export function DiagList({ diags, onClick }: { diags: Diagnostic[]; onClick?: (d: Diagnostic) => void }) {
+export function SeverityIcon({ severity }: { severity: Diagnostic['severity'] }) {
+  if (severity === 'error') return <AlertCircle className="mt-0.5 size-4 shrink-0 text-red-500" aria-label="Error" />;
+  if (severity === 'warning') return <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-500" aria-label="Warning" />;
+  return <Info className="mt-0.5 size-4 shrink-0 text-sky-500" aria-label="Notice" />;
+}
+
+export function DiagList({ diags, onClick, onFix }: { diags: Diagnostic[]; onClick?: (d: Diagnostic) => void; onFix?: (d: Diagnostic) => void }) {
   if (!diags.length) return null;
   return (
     <ul className="space-y-1">
       {diags.map((d, i) => (
-        <li key={i}>
+        <li key={i} className="flex items-start gap-1">
           <button
-            className="flex w-full items-start gap-2 rounded-md px-2 py-1 text-left text-[13px] hover:bg-[var(--line)]/40"
+            className="flex min-w-0 flex-1 items-start gap-2 rounded-md px-2 py-1 text-left text-[13px] hover:bg-[var(--line)]/40"
             onClick={() => onClick?.(d)}
           >
-            {d.severity === 'error' ? (
-              <AlertCircle className="mt-0.5 size-4 shrink-0 text-red-500" aria-label="Error" />
-            ) : (
-              <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-500" aria-label="Warning" />
-            )}
+            <SeverityIcon severity={d.severity} />
             <span className="font-mono text-xs text-[var(--muted)]">{d.code}</span>
             <span className="flex-1">{d.message}</span>
           </button>
+          {d.quickFix && onFix && (
+            <Button className="h-7 shrink-0 px-2 text-xs" onClick={() => onFix(d)} title="Apply this fix (undo brings it back)">
+              <Wrench className="size-3.5" /> {d.quickFix.label}
+            </Button>
+          )}
         </li>
       ))}
     </ul>

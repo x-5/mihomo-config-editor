@@ -21,7 +21,7 @@ export function SourcePane({ dark }: { dark: boolean }) {
       diagnostics
         .filter((d) => d.line && d.line <= model.getLineCount())
         .map((d) => ({
-          severity: d.severity === 'error' ? monaco.MarkerSeverity.Error : monaco.MarkerSeverity.Warning,
+          severity: d.severity === 'error' ? monaco.MarkerSeverity.Error : d.severity === 'warning' ? monaco.MarkerSeverity.Warning : monaco.MarkerSeverity.Info,
           message: `${d.code}: ${d.message}`,
           startLineNumber: d.line!,
           startColumn: d.col ?? 1,
@@ -91,6 +91,10 @@ export function SourcePane({ dark }: { dark: boolean }) {
             theme={dark ? 'ops-dark' : 'vs'}
             original={baseline}
             modified={parsed.text}
+            // Unmounting with the models still attached throws "TextModel got
+            // disposed before DiffEditorWidget model got reset"; keep them.
+            keepCurrentOriginalModel
+            keepCurrentModifiedModel
             options={{
               readOnly: true,
               fontSize: 13,

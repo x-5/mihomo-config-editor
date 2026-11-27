@@ -1,0 +1,59 @@
+# Scenario B2: a group of inline nodes, one of them also used directly.
+mixed-port: 7890
+mode: rule
+
+proxies:
+  - name: hop
+    type: socks5
+    server: 192.0.2.30
+    port: 1080
+    udp: true
+  - name: hk-1
+    type: trojan
+    server: hk1.example.com
+    port: 443
+    password: hk1-pass
+    udp: true
+  - name: hk-2
+    type: ss
+    server: hk2.example.com
+    port: 8388
+    cipher: chacha20-ietf-poly1305
+    password: hk2-pass
+    udp: true
+
+proxy-groups:
+  - name: HK-Chained
+    type: select
+    proxies: [DIRECT]
+    use: [__chain_HK-Chained__via_hop]
+  - name: HK-Direct
+    type: select
+    proxies: [hk-1]
+  - name: Proxy
+    type: select
+    proxies: [HK-Chained, HK-Direct, DIRECT]
+
+rules:
+  - DOMAIN-SUFFIX,hk,HK-Chained
+  - MATCH,Proxy
+proxy-providers:
+  # managed: chain HK-Chained via hop
+  __chain_HK-Chained__via_hop:
+    type: inline
+    override:
+      dialer-proxy: hop
+    payload:
+      - name: hk-1__via_hop
+        type: trojan
+        server: hk1.example.com
+        port: 443
+        password: hk1-pass
+        udp: true
+      - name: hk-2__via_hop
+        type: ss
+        server: hk2.example.com
+        port: 8388
+        cipher: chacha20-ietf-poly1305
+        password: hk2-pass
+        udp: true

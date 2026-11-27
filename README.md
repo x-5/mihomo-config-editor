@@ -3,12 +3,12 @@
 A visual, lossless, browser-only editor for [mihomo](https://github.com/MetaCubeX/mihomo) (Clash Meta) YAML configs.
 Nothing you load ever leaves the browser: there is no backend, no CDN and no telemetry.
 
-Status: **P1 Editing MVP** of the architecture plan. Open, paste or drop a config, then edit it with tables and
+Status: **P2 Chain compiler** of the architecture plan (on top of the P1 editors). Open, paste or drop a config, then edit it with tables and
 drawers for global inbounds, listeners, proxies (ss incl. 2022, vmess, vless incl. REALITY, trojan, hysteria2, tuic,
 wireguard, socks5, http, snell), proxy providers, groups, rules (drag to reorder), rule providers and sub-rules, or in
 the source pane. Renames update every reference, undo and redo cover both, and the diff pane shows exactly what
-changed. The chain compiler arrives in P2, the topology view in P3; DNS and the advanced keys are edited in the
-source pane until then.
+changed. Outbounds › Chains dials any proxy or group through another; the topology view arrives in P3, and DNS and
+the advanced keys are edited in the source pane until then.
 
 ## What P0 guarantees
 
@@ -40,6 +40,23 @@ source pane until then.
   plain config must equal the expected change, the diff must stay within a per-edit line bound, the validator must
   report no new errors, and the export must pass `mihomo -t`.
 
+## What P2 guarantees
+
+- **No relay, no dialer-proxy on groups.** A chained node gets `dialer-proxy` (scenario A). A chained group's
+  providers get `override.dialer-proxy` (B1); a provider that also feeds an unchained group is copied as
+  `<p>__via_<upstream>` instead. The group's own nodes are cloned into one generated inline provider
+  `__chain_<group>__via_<upstream>` (B2). Other groups are never edited.
+- **Managed and reversible.** Generated providers carry a `# managed: ...` comment, so the reverse parse turns them
+  back into one group chain. Clones re-sync from their source nodes on every edit and export, and renames carry into
+  clone and provider names. Removing a chain restores the file byte for byte.
+- **Checks:** E-CYCLE over the combined dial graph, E-CHAIN-NESTED (a group with group members cannot be chained in
+  v1), W-HEALTH-CHAIN, W-CHAIN-DEPTH, W-CHAIN-UDP, W-CLONE-INCLUDE (with a Quick Fix), W-CHAIN-FILTER and
+  W-DOUBLE-DOWNLOAD. Legacy `type: relay` groups and `dialer-proxy` on a group get one-click migrations.
+- **The P2 gate** (`tests/chains.test.ts`): golden outputs per scenario in `fixtures/golden/`, random chain specs that
+  must survive the reverse parse, `mihomo -t` on every result, and a runtime check that boots mihomo and reads
+  `GET /proxies` and `GET /providers/proxies` to confirm every node's dialer-proxy. Regenerate goldens with
+  `UPDATE_GOLDEN=1`.
+
 ## Develop
 
 ```sh
@@ -65,13 +82,15 @@ to "GitHub Actions") or any static host.
 | `src/core/rules.ts` | Parenthesis-aware rule parser with part offsets |
 | `src/core/schema.ts` | Field schemas per proxy, listener, group and provider type |
 | `src/core/validate.ts` | Error and warning checks from the validation matrix |
+| `src/core/chains.ts` | Chain compiler: reverse parse, scenarios A/B1/B2, clone re-sync, relay migration, chain checks |
 | `src/views/`, `src/components/EntityDrawer.tsx` | Module tables, rule list, entity drawer |
 | `src/core/format.ts` | Line ending, BOM, indent and final-newline detection |
 | `src/core/modules.ts` | Top-level mihomo keys mapped to editor modules (plan section 1) |
 | `src/components/` | App shell, overview, Monaco source and diff panes (Monaco is bundled, YAML only) |
 | `fixtures/` | Round-trip corpus; `manifest.json` marks which ones must pass `mihomo -t` |
 | `fixtures/invalid/` | One config per Error code; each must be flagged |
-| `tests/` | Vitest suites: `roundtrip`, `document`, `patch`, `validate`, `edit-suite`, `mihomo` (`mihomo -t` parts need `MIHOMO_BIN`) |
+| `fixtures/golden/` | Expected compiler output for each chain scenario |
+| `tests/` | Vitest suites: `roundtrip`, `document`, `patch`, `validate`, `edit-suite`, `chains`, `mihomo` (`mihomo -t` parts need `MIHOMO_BIN`) |
 | `.github/workflows/ci.yml` | Typecheck, tests, `mihomo -t`, build, Pages deploy |
 
 `fixtures/official-template.yaml` is the upstream `docs/config.yaml` from the mihomo Meta branch. It is checked for

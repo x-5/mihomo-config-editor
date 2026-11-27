@@ -98,7 +98,10 @@ export function validate(ir: IR): Diagnostic[] {
     const type = String(g.value['type'] ?? '');
     if (!g.value['name']) add(err('E-REQ', 'Group has no name', g, 'name'));
     if (!type) add(err('E-REQ', `Group "${g.name}" has no type`, g, 'type'));
-    else if (type === 'relay') add(err('E-RELAY', `Group "${g.name}" uses the deprecated type relay; use dialer-proxy instead (migration arrives in P2)`, g, 'type'));
+    else if (type === 'relay') add({
+        ...err('E-RELAY', `Group "${g.name}" uses the removed type relay; mihomo needs dialer-proxy hops instead`, g, 'type'),
+        quickFix: { label: 'Migrate to dialer-proxy', command: { op: 'migrateRelay', group: g.name, label: `Migrate relay ${g.name}` } },
+      });
     else if (!(GROUP_TYPES as readonly string[]).includes(type)) add(err('E-FORMAT', `Unknown group type "${type}"`, g, 'type'));
     const ps = asList(g.value['proxies']);
     const use = asList(g.value['use']);
@@ -123,7 +126,13 @@ export function validate(ir: IR): Diagnostic[] {
       }
     }
     if (g.value['dialer-proxy'] !== undefined) {
-      add(err('E-GROUP-DIALER', `dialer-proxy is not allowed on group "${g.name}"; set it on the proxies or providers`, g, 'dialer-proxy'));
+      add({
+        ...err('E-GROUP-DIALER', `dialer-proxy is not allowed on group "${g.name}"; set it on the proxies or providers`, g, 'dialer-proxy'),
+        quickFix: {
+          label: 'Move it to the members',
+          command: { op: 'migrateGroupDialer', group: g.name, label: `Move dialer-proxy of ${g.name} to its members` },
+        },
+      });
     }
     if (type === 'load-balance' && g.value['hash-key'] !== undefined && (g.value['strategy'] ?? 'consistent-hashing') === 'round-robin') {
       add(err('E-LB-HASH', 'hash-key cannot be used with the round-robin strategy', g, 'hash-key'));

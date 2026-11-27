@@ -65,7 +65,7 @@ const COMMON_TAIL = [
   f('tfo', 'bool', { label: 'TCP fast open' }),
   f('ip-version', 'enum', { options: ['dual', 'ipv4', 'ipv6', 'ipv4-prefer', 'ipv6-prefer'] }),
   f('interface-name', 'string'),
-  f('dialer-proxy', 'policy', { help: 'Chaining arrives in P2; edit with care.' }),
+  f('dialer-proxy', 'policy', { label: 'dialer-proxy (dial through)', help: 'Traffic from this node is dialed through the chosen proxy or group.' }),
 ];
 const TLS = [
   f('skip-cert-verify', 'bool'),

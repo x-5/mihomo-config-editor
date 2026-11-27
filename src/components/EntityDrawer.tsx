@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link2, Trash2, X } from 'lucide-react';
 import { useEditor, diagnosticsFor } from '../state/store';
 import { findEntity, countReferences } from '../core/commands';
-import { getIn, policyNames, type Entity, type EntityKind } from '../core/ir';
+import { asList, getIn, policyNames, type Entity, type EntityKind } from '../core/ir';
 import {
   GROUP_TYPES,
   LISTENER_TYPES,
@@ -52,7 +52,7 @@ function typeOptions(kind: EntityKind): readonly string[] | null {
 }
 
 export function EntityDrawer({ onToast }: { onToast: (msg: string) => void }) {
-  const { selection, ir, diagnostics, apply, closeDrawer, select, parsed, reveal } = useEditor();
+  const { selection, ir, chains, diagnostics, apply, closeDrawer, select, parsed, reveal } = useEditor();
   const entity = selection ? findEntity(ir, selection.kind, selection.name) : undefined;
   const [confirmDelete, setConfirmDelete] = useState(false);
   useEffect(() => setConfirmDelete(false), [selection?.kind, selection?.name]);
@@ -90,7 +90,9 @@ export function EntityDrawer({ onToast }: { onToast: (msg: string) => void }) {
   const other = Object.keys(entity.value).filter((k) => !known.has(k) || (isObj(entity.value[k]) && hasUnknownNested(entity.value[k] as Record<string, unknown>, k, nestedKnown)));
   const opts = typeOptions(entity.kind);
   const type = String(entity.value['type'] ?? '');
-  const readOnly = entity.isAlias;
+  const managed = entity.kind === 'provider' ? chains.managed.get(entity.name) : undefined;
+  const readOnly = entity.isAlias || managed !== undefined;
+  const groupLink = entity.kind === 'group' ? chains.links.find((l) => l.downstream.kind === 'group' && l.downstream.name === entity.name) : undefined;
 
   const run = (cmd: Parameters<typeof apply>[0]) => {
     const e = apply(cmd);
@@ -114,6 +116,13 @@ export function EntityDrawer({ onToast }: { onToast: (msg: string) => void }) {
           This item is an alias of another node, so its fields are edited where the anchor is defined. Use the source pane to change it.
         </p>
       )}
+      {managed && (
+        <p className="mb-4 rounded-md border border-accent/40 bg-accent/10 px-3 py-2 text-[13px]">
+          The chain compiler manages this provider for “{managed.group}” via {managed.upstream}
+          {managed.role === 'chain' ? '. Its clones follow their source nodes, so edit those instead.' : `, as a copy of ${managed.source}.`} Change or remove the
+          chain in Outbounds › Chains.
+        </p>
+      )}
       {entity.anchor && (
         <p className="mb-4 flex items-start gap-2 rounded-md border border-[var(--line)] px-3 py-2 text-[13px] text-[var(--muted)]">
           <Link2 className="mt-0.5 size-4 shrink-0" />
@@ -122,7 +131,13 @@ export function EntityDrawer({ onToast }: { onToast: (msg: string) => void }) {
       )}
       {diags.length > 0 && (
         <div className="mb-4">
-          <DiagList diags={diags} onClick={(d) => d.field && select(entity.kind, entity.name, d.field)} />
+          <DiagList
+            diags={diags}
+            onClick={(d) => d.field && select(entity.kind, entity.name, d.field)}
+            onFix={(d) => {
+              if (!run(d.quickFix!.command)) onToast(`Applied: ${d.quickFix!.label}`);
+            }}
+          />
         </div>
       )}
       <fieldset disabled={readOnly} className="grid gap-4">
@@ -164,6 +179,32 @@ export function EntityDrawer({ onToast }: { onToast: (msg: string) => void }) {
             {entity.kind === 'proxy' && !PROXY_TYPES[type] && (
               <p className="text-xs text-[var(--muted)]">This protocol has no dedicated form yet; its own keys are listed under Other keys.</p>
             )}
+          </div>
+        )}
+        {entity.kind === 'group' && (
+          <div className="grid gap-1">
+            <label className="text-xs text-[var(--muted)]" htmlFor="group-chain">
+              <span className="font-mono text-[var(--ink)]">dial through</span>
+              <span className="ml-2">Chains every member; compiles to provider overrides</span>
+            </label>
+            <select
+              id="group-chain"
+              className={inputCls}
+              value={groupLink?.upstream ?? ''}
+              onChange={(e) => {
+                const up = e.target.value || null;
+                if (!run({ op: 'chainGroup', group: entity.name, upstream: up, label: up ? `Chain ${entity.name} via ${up}` : `Unchain ${entity.name}` })) {
+                  onToast(up ? `${entity.name} now dials through ${up}` : `${entity.name} dials out directly`);
+                }
+              }}
+            >
+              <option value="">(direct)</option>
+              {policyNames(ir)
+                .filter((n) => n !== entity.name && !(asList(entity.value['proxies']).includes(n)))
+                .map((n) => (
+                  <option key={n}>{n}</option>
+                ))}
+            </select>
           </div>
         )}
         {fields.map((def) => (

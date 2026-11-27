@@ -22,7 +22,7 @@ import { moduleForKey, type ModuleId } from './modules';
  * all survive.
  */
 
-export type Severity = 'error' | 'warning';
+export type Severity = 'error' | 'warning' | 'info';
 
 export interface SourceDiagnostic {
   severity: Severity;

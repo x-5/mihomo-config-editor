@@ -1,13 +1,55 @@
 {
   "$comment": "mihomoValid=false means the fixture is checked for lossless round-trip only (it references paths or URLs mihomo -t rejects by design).",
   "fixtures": [
-    { "file": "official-template.yaml", "mihomoValid": false, "reason": "Upstream docs/config.yaml uses placeholder paths such as /path/to/ui/folder/ and url: \"url\"." },
-    { "file": "basic.yaml", "mihomoValid": true },
-    { "file": "anchors-merge.yaml", "mihomoValid": true },
-    { "file": "comments-cjk.yaml", "mihomoValid": true },
-    { "file": "listeners.yaml", "mihomoValid": true },
-    { "file": "providers-chains.yaml", "mihomoValid": true },
-    { "file": "crlf.yaml", "mihomoValid": true },
-    { "file": "bom-no-final-newline.yaml", "mihomoValid": true }
+    {
+      "file": "official-template.yaml",
+      "mihomoValid": false,
+      "reason": "Upstream docs/config.yaml uses placeholder paths such as /path/to/ui/folder/ and url: \"url\"."
+    },
+    {
+      "file": "basic.yaml",
+      "mihomoValid": true
+    },
+    {
+      "file": "anchors-merge.yaml",
+      "mihomoValid": true
+    },
+    {
+      "file": "comments-cjk.yaml",
+      "mihomoValid": true
+    },
+    {
+      "file": "listeners.yaml",
+      "mihomoValid": true
+    },
+    {
+      "file": "providers-chains.yaml",
+      "mihomoValid": true
+    },
+    {
+      "file": "crlf.yaml",
+      "mihomoValid": true
+    },
+    {
+      "file": "bom-no-final-newline.yaml",
+      "mihomoValid": true
+    },
+    {
+      "file": "chain-node.yaml",
+      "mihomoValid": true
+    },
+    {
+      "file": "chain-provider.yaml",
+      "mihomoValid": true
+    },
+    {
+      "file": "chain-inline-shared.yaml",
+      "mihomoValid": true
+    },
+    {
+      "file": "relay-legacy.yaml",
+      "mihomoValid": false,
+      "reason": "type: relay was removed from mihomo; the editor flags it (E-RELAY) and migrates it."
+    }
   ]
 }

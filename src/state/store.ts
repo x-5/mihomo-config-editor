@@ -4,6 +4,8 @@ import { buildIR, type EntityKind, type IR } from '../core/ir';
 import { validate, lineForPath } from '../core/validate';
 import { runCommand, CommandError, type Command } from '../core/commands';
 import type { Diagnostic } from '../core/diagnostics';
+import { analyzeChains, validateChains, type ChainModel } from '../core/chains';
+import { stripBom } from '../core/format';
 
 export type ViewId =
   | 'overview'
@@ -28,6 +30,7 @@ export interface Selection {
 interface Snapshot {
   parsed: ParsedConfig;
   ir: IR;
+  chains: ChainModel;
   diagnostics: Diagnostic[];
 }
 
@@ -82,11 +85,12 @@ export function snapshot(text: string): Snapshot {
   const parsed = parseConfig(text);
   const parseOk = parsed.doc !== null && !parsed.diagnostics.some((d) => d.severity === 'error');
   const ir = buildIR(parseOk ? parsed.doc : null, parsed.lineCounter);
-  const semantic = parseOk ? validate(ir) : [];
+  const chains = analyzeChains(ir, stripBom(text), parseOk ? parsed.doc : null);
+  const semantic = parseOk ? [...validate(ir), ...validateChains(ir, chains)] : [];
   for (const d of semantic) {
     if (d.path && d.line === undefined) d.line = lineForPath(parsed.doc, parsed.lineCounter, d.path);
   }
-  return { parsed, ir, diagnostics: [...parsed.diagnostics, ...semantic] };
+  return { parsed, ir, chains, diagnostics: [...parsed.diagnostics, ...semantic] };
 }
 
 const draft = readDraft();
