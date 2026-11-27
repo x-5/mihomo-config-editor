@@ -341,5 +341,7 @@ describe('P1 gate: scripted edit suite', () => {
       }
     }
     expect(ran).toBeGreaterThanOrEqual(file === 'bom-no-final-newline.yaml' ? 20 : 50);
-  });
+    // ~60 edits with a re-parse, validation and a mihomo -t run each: the
+    // 2,883-line template takes 3-4 s locally and longer on CI runners.
+  }, 120_000);
 });
