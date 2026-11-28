@@ -16,7 +16,9 @@
   "dependencies": {
     "@monaco-editor/react": "4.7.0",
     "@tanstack/react-virtual": "3.14.28",
+    "@xyflow/react": "13.0.3",
     "clsx": "2.1.1",
+    "elkjs": "0.12.2",
     "lucide-react": "1.82.0",
     "monaco-editor": "0.58.0",
     "react": "19.3.1",

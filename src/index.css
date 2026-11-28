@@ -37,3 +37,8 @@ body {
 }
 *:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Topology: moving dash on the active path (off with reduced motion, above). */
+.topo-edge-active { stroke-dasharray: 6 4; animation: topo-dash 0.8s linear infinite; }
+@keyframes topo-dash { to { stroke-dashoffset: -20; } }
+.react-flow { --xy-background-color: transparent; }

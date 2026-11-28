@@ -1,0 +1,99 @@
+# Flow simulator fixture: every routing decision the simulator models.
+# Proxy servers are local stubs; the runtime test rewrites their ports.
+mode: rule
+log-level: warning
+mixed-port: 17891
+find-process-mode: off
+authentication:
+  - "alice:alice-pass"
+
+listeners:
+  - name: office-in
+    type: socks
+    listen: 127.0.0.1
+    port: 17892
+    rule: office
+    users:
+      - username: bob
+        password: bob-pass
+  - name: pinned-in
+    type: socks
+    listen: 127.0.0.1
+    port: 17893
+    proxy: jp
+  - name: lab-in
+    type: socks
+    listen: 127.0.0.1
+    port: 17894
+    users: []
+
+proxies:
+  - {name: hop, type: socks5, server: 127.0.0.1, port: 1}
+  - {name: jp, type: socks5, server: 127.0.0.1, port: 2}
+  - {name: us, type: socks5, server: 127.0.0.1, port: 3, dialer-proxy: hop}
+  - {name: hk, type: socks5, server: 127.0.0.1, port: 4}
+
+proxy-providers:
+  inline-nodes:
+    type: inline
+    payload:
+      - {name: tw, type: socks5, server: 127.0.0.1, port: 5}
+
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies: [Streaming, jp, us, DIRECT]
+  - name: Streaming
+    type: select
+    proxies: [hk, us]
+    default-selected: us
+  - name: Inline
+    type: select
+    use: [inline-nodes]
+  - name: Lab
+    type: select
+    proxies: [hk]
+
+rule-providers:
+  ads:
+    type: inline
+    behavior: domain
+    payload: ['+.ads.example', '.track.example', 'one.example']
+  lan:
+    type: inline
+    behavior: ipcidr
+    payload: [10.0.0.0/8, 192.168.0.0/16, 127.0.0.0/8]
+  media:
+    type: inline
+    behavior: classical
+    payload:
+      - DOMAIN-SUFFIX,video.example
+      - DST-PORT,8443
+
+sub-rules:
+  office:
+    - DOMAIN-SUFFIX,corp.example,hk
+    - IN-USER,bob,jp
+    - MATCH,DIRECT
+  udp-only:
+    - MATCH,REJECT
+
+rules:
+  - IN-NAME,lab-in,Lab
+  - RULE-SET,ads,REJECT
+  - RULE-SET,lan,DIRECT,no-resolve
+  - AND,((IN-USER,alice),(DOMAIN-SUFFIX,inline.example)),Inline
+  - DOMAIN,exact.example,jp
+  - DOMAIN-SUFFIX,stream.example,Streaming
+  - DOMAIN-KEYWORD,usa,us
+  - DOMAIN-WILDCARD,*.wild.example,hk
+  - DOMAIN-REGEX,^re[0-9]+\.example$,jp
+  - IP-CIDR,203.0.113.0/24,us,no-resolve
+  - RULE-SET,media,Streaming
+  - AND,((DOMAIN-SUFFIX,and.example),(DST-PORT,8080)),hk
+  - OR,((DOMAIN,or1.example),(DOMAIN,or2.example)),jp
+  - NOT,((DOMAIN-SUFFIX,example)),Proxy
+  - SUB-RULE,(NETWORK,UDP),udp-only
+  - DST-PORT,9000-9100,us
+  - IN-PORT,17891,Proxy
+  - MATCH,DIRECT

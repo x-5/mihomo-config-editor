@@ -8,6 +8,8 @@ import chainNode from '../fixtures/chain-node.yaml?raw';
 import chainProvider from '../fixtures/chain-provider.yaml?raw';
 import chainInline from '../fixtures/chain-inline-shared.yaml?raw';
 import relay from '../fixtures/relay-legacy.yaml?raw';
+import sim from '../fixtures/sim-routing.yaml?raw';
+import large from '../fixtures/large-500-rules.yaml?raw';
 
 /** Sample configs bundled from the test fixtures (no network). */
 export const SAMPLES = [
@@ -20,5 +22,7 @@ export const SAMPLES = [
   { file: 'chain-provider.yaml', label: 'Chains: groups fed by providers', text: chainProvider },
   { file: 'chain-inline-shared.yaml', label: 'Chains: group of inline nodes', text: chainInline },
   { file: 'relay-legacy.yaml', label: 'Legacy relay group (migrate it)', text: relay },
+  { file: 'sim-routing.yaml', label: 'Routing: listeners, sub-rules, rule sets', text: sim },
+  { file: 'large-500-rules.yaml', label: 'Large: 500 rules, 300 proxies', text: large },
   { file: 'official-template.yaml', label: 'Official mihomo template (2,883 lines)', text: template },
 ];

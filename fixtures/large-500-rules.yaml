@@ -1,0 +1,1148 @@
+# Performance and folding fixture (scripts/gen-large.mjs): 300 proxies, 500 rules.
+mixed-port: 7890
+mode: rule
+
+proxies:
+  - {name: HK-000, type: socks5, server: 192.0.2.1, port: 1000, udp: true}
+  - {name: JP-001, type: socks5, server: 192.0.2.2, port: 1001, udp: true}
+  - {name: US-002, type: socks5, server: 192.0.2.3, port: 1002, udp: true}
+  - {name: SG-003, type: socks5, server: 192.0.2.4, port: 1003, udp: true}
+  - {name: TW-004, type: socks5, server: 192.0.2.5, port: 1004, udp: true}
+  - {name: HK-005, type: socks5, server: 192.0.2.6, port: 1005, udp: true}
+  - {name: JP-006, type: socks5, server: 192.0.2.7, port: 1006, udp: true}
+  - {name: US-007, type: socks5, server: 192.0.2.8, port: 1007, udp: true}
+  - {name: SG-008, type: socks5, server: 192.0.2.9, port: 1008, udp: true}
+  - {name: TW-009, type: socks5, server: 192.0.2.10, port: 1009, udp: true}
+  - {name: HK-010, type: socks5, server: 192.0.2.11, port: 1010, udp: true}
+  - {name: JP-011, type: socks5, server: 192.0.2.12, port: 1011, udp: true}
+  - {name: US-012, type: socks5, server: 192.0.2.13, port: 1012, udp: true}
+  - {name: SG-013, type: socks5, server: 192.0.2.14, port: 1013, udp: true}
+  - {name: TW-014, type: socks5, server: 192.0.2.15, port: 1014, udp: true}
+  - {name: HK-015, type: socks5, server: 192.0.2.16, port: 1015, udp: true}
+  - {name: JP-016, type: socks5, server: 192.0.2.17, port: 1016, udp: true}
+  - {name: US-017, type: socks5, server: 192.0.2.18, port: 1017, udp: true}
+  - {name: SG-018, type: socks5, server: 192.0.2.19, port: 1018, udp: true}
+  - {name: TW-019, type: socks5, server: 192.0.2.20, port: 1019, udp: true}
+  - {name: HK-020, type: socks5, server: 192.0.2.21, port: 1020, udp: true}
+  - {name: JP-021, type: socks5, server: 192.0.2.22, port: 1021, udp: true}
+  - {name: US-022, type: socks5, server: 192.0.2.23, port: 1022, udp: true}
+  - {name: SG-023, type: socks5, server: 192.0.2.24, port: 1023, udp: true}
+  - {name: TW-024, type: socks5, server: 192.0.2.25, port: 1024, udp: true}
+  - {name: HK-025, type: socks5, server: 192.0.2.26, port: 1025, udp: true}
+  - {name: JP-026, type: socks5, server: 192.0.2.27, port: 1026, udp: true}
+  - {name: US-027, type: socks5, server: 192.0.2.28, port: 1027, udp: true}
+  - {name: SG-028, type: socks5, server: 192.0.2.29, port: 1028, udp: true}
+  - {name: TW-029, type: socks5, server: 192.0.2.30, port: 1029, udp: true}
+  - {name: HK-030, type: socks5, server: 192.0.2.31, port: 1030, udp: true}
+  - {name: JP-031, type: socks5, server: 192.0.2.32, port: 1031, udp: true}
+  - {name: US-032, type: socks5, server: 192.0.2.33, port: 1032, udp: true}
+  - {name: SG-033, type: socks5, server: 192.0.2.34, port: 1033, udp: true}
+  - {name: TW-034, type: socks5, server: 192.0.2.35, port: 1034, udp: true}
+  - {name: HK-035, type: socks5, server: 192.0.2.36, port: 1035, udp: true}
+  - {name: JP-036, type: socks5, server: 192.0.2.37, port: 1036, udp: true}
+  - {name: US-037, type: socks5, server: 192.0.2.38, port: 1037, udp: true}
+  - {name: SG-038, type: socks5, server: 192.0.2.39, port: 1038, udp: true}
+  - {name: TW-039, type: socks5, server: 192.0.2.40, port: 1039, udp: true}
+  - {name: HK-040, type: socks5, server: 192.0.2.41, port: 1040, udp: true}
+  - {name: JP-041, type: socks5, server: 192.0.2.42, port: 1041, udp: true}
+  - {name: US-042, type: socks5, server: 192.0.2.43, port: 1042, udp: true}
+  - {name: SG-043, type: socks5, server: 192.0.2.44, port: 1043, udp: true}
+  - {name: TW-044, type: socks5, server: 192.0.2.45, port: 1044, udp: true}
+  - {name: HK-045, type: socks5, server: 192.0.2.46, port: 1045, udp: true}
+  - {name: JP-046, type: socks5, server: 192.0.2.47, port: 1046, udp: true}
+  - {name: US-047, type: socks5, server: 192.0.2.48, port: 1047, udp: true}
+  - {name: SG-048, type: socks5, server: 192.0.2.49, port: 1048, udp: true}
+  - {name: TW-049, type: socks5, server: 192.0.2.50, port: 1049, udp: true}
+  - {name: HK-050, type: socks5, server: 192.0.2.51, port: 1050, udp: true}
+  - {name: JP-051, type: socks5, server: 192.0.2.52, port: 1051, udp: true}
+  - {name: US-052, type: socks5, server: 192.0.2.53, port: 1052, udp: true}
+  - {name: SG-053, type: socks5, server: 192.0.2.54, port: 1053, udp: true}
+  - {name: TW-054, type: socks5, server: 192.0.2.55, port: 1054, udp: true}
+  - {name: HK-055, type: socks5, server: 192.0.2.56, port: 1055, udp: true}
+  - {name: JP-056, type: socks5, server: 192.0.2.57, port: 1056, udp: true}
+  - {name: US-057, type: socks5, server: 192.0.2.58, port: 1057, udp: true}
+  - {name: SG-058, type: socks5, server: 192.0.2.59, port: 1058, udp: true}
+  - {name: TW-059, type: socks5, server: 192.0.2.60, port: 1059, udp: true}
+  - {name: HK-060, type: socks5, server: 192.0.2.61, port: 1060, udp: true}
+  - {name: JP-061, type: socks5, server: 192.0.2.62, port: 1061, udp: true}
+  - {name: US-062, type: socks5, server: 192.0.2.63, port: 1062, udp: true}
+  - {name: SG-063, type: socks5, server: 192.0.2.64, port: 1063, udp: true}
+  - {name: TW-064, type: socks5, server: 192.0.2.65, port: 1064, udp: true}
+  - {name: HK-065, type: socks5, server: 192.0.2.66, port: 1065, udp: true}
+  - {name: JP-066, type: socks5, server: 192.0.2.67, port: 1066, udp: true}
+  - {name: US-067, type: socks5, server: 192.0.2.68, port: 1067, udp: true}
+  - {name: SG-068, type: socks5, server: 192.0.2.69, port: 1068, udp: true}
+  - {name: TW-069, type: socks5, server: 192.0.2.70, port: 1069, udp: true}
+  - {name: HK-070, type: socks5, server: 192.0.2.71, port: 1070, udp: true}
+  - {name: JP-071, type: socks5, server: 192.0.2.72, port: 1071, udp: true}
+  - {name: US-072, type: socks5, server: 192.0.2.73, port: 1072, udp: true}
+  - {name: SG-073, type: socks5, server: 192.0.2.74, port: 1073, udp: true}
+  - {name: TW-074, type: socks5, server: 192.0.2.75, port: 1074, udp: true}
+  - {name: HK-075, type: socks5, server: 192.0.2.76, port: 1075, udp: true}
+  - {name: JP-076, type: socks5, server: 192.0.2.77, port: 1076, udp: true}
+  - {name: US-077, type: socks5, server: 192.0.2.78, port: 1077, udp: true}
+  - {name: SG-078, type: socks5, server: 192.0.2.79, port: 1078, udp: true}
+  - {name: TW-079, type: socks5, server: 192.0.2.80, port: 1079, udp: true}
+  - {name: HK-080, type: socks5, server: 192.0.2.81, port: 1080, udp: true}
+  - {name: JP-081, type: socks5, server: 192.0.2.82, port: 1081, udp: true}
+  - {name: US-082, type: socks5, server: 192.0.2.83, port: 1082, udp: true}
+  - {name: SG-083, type: socks5, server: 192.0.2.84, port: 1083, udp: true}
+  - {name: TW-084, type: socks5, server: 192.0.2.85, port: 1084, udp: true}
+  - {name: HK-085, type: socks5, server: 192.0.2.86, port: 1085, udp: true}
+  - {name: JP-086, type: socks5, server: 192.0.2.87, port: 1086, udp: true}
+  - {name: US-087, type: socks5, server: 192.0.2.88, port: 1087, udp: true}
+  - {name: SG-088, type: socks5, server: 192.0.2.89, port: 1088, udp: true}
+  - {name: TW-089, type: socks5, server: 192.0.2.90, port: 1089, udp: true}
+  - {name: HK-090, type: socks5, server: 192.0.2.91, port: 1090, udp: true}
+  - {name: JP-091, type: socks5, server: 192.0.2.92, port: 1091, udp: true}
+  - {name: US-092, type: socks5, server: 192.0.2.93, port: 1092, udp: true}
+  - {name: SG-093, type: socks5, server: 192.0.2.94, port: 1093, udp: true}
+  - {name: TW-094, type: socks5, server: 192.0.2.95, port: 1094, udp: true}
+  - {name: HK-095, type: socks5, server: 192.0.2.96, port: 1095, udp: true}
+  - {name: JP-096, type: socks5, server: 192.0.2.97, port: 1096, udp: true}
+  - {name: US-097, type: socks5, server: 192.0.2.98, port: 1097, udp: true}
+  - {name: SG-098, type: socks5, server: 192.0.2.99, port: 1098, udp: true}
+  - {name: TW-099, type: socks5, server: 192.0.2.100, port: 1099, udp: true}
+  - {name: HK-100, type: socks5, server: 192.0.2.101, port: 1100, udp: true}
+  - {name: JP-101, type: socks5, server: 192.0.2.102, port: 1101, udp: true}
+  - {name: US-102, type: socks5, server: 192.0.2.103, port: 1102, udp: true}
+  - {name: SG-103, type: socks5, server: 192.0.2.104, port: 1103, udp: true}
+  - {name: TW-104, type: socks5, server: 192.0.2.105, port: 1104, udp: true}
+  - {name: HK-105, type: socks5, server: 192.0.2.106, port: 1105, udp: true}
+  - {name: JP-106, type: socks5, server: 192.0.2.107, port: 1106, udp: true}
+  - {name: US-107, type: socks5, server: 192.0.2.108, port: 1107, udp: true}
+  - {name: SG-108, type: socks5, server: 192.0.2.109, port: 1108, udp: true}
+  - {name: TW-109, type: socks5, server: 192.0.2.110, port: 1109, udp: true}
+  - {name: HK-110, type: socks5, server: 192.0.2.111, port: 1110, udp: true}
+  - {name: JP-111, type: socks5, server: 192.0.2.112, port: 1111, udp: true}
+  - {name: US-112, type: socks5, server: 192.0.2.113, port: 1112, udp: true}
+  - {name: SG-113, type: socks5, server: 192.0.2.114, port: 1113, udp: true}
+  - {name: TW-114, type: socks5, server: 192.0.2.115, port: 1114, udp: true}
+  - {name: HK-115, type: socks5, server: 192.0.2.116, port: 1115, udp: true}
+  - {name: JP-116, type: socks5, server: 192.0.2.117, port: 1116, udp: true}
+  - {name: US-117, type: socks5, server: 192.0.2.118, port: 1117, udp: true}
+  - {name: SG-118, type: socks5, server: 192.0.2.119, port: 1118, udp: true}
+  - {name: TW-119, type: socks5, server: 192.0.2.120, port: 1119, udp: true}
+  - {name: HK-120, type: socks5, server: 192.0.2.121, port: 1120, udp: true}
+  - {name: JP-121, type: socks5, server: 192.0.2.122, port: 1121, udp: true}
+  - {name: US-122, type: socks5, server: 192.0.2.123, port: 1122, udp: true}
+  - {name: SG-123, type: socks5, server: 192.0.2.124, port: 1123, udp: true}
+  - {name: TW-124, type: socks5, server: 192.0.2.125, port: 1124, udp: true}
+  - {name: HK-125, type: socks5, server: 192.0.2.126, port: 1125, udp: true}
+  - {name: JP-126, type: socks5, server: 192.0.2.127, port: 1126, udp: true}
+  - {name: US-127, type: socks5, server: 192.0.2.128, port: 1127, udp: true}
+  - {name: SG-128, type: socks5, server: 192.0.2.129, port: 1128, udp: true}
+  - {name: TW-129, type: socks5, server: 192.0.2.130, port: 1129, udp: true}
+  - {name: HK-130, type: socks5, server: 192.0.2.131, port: 1130, udp: true}
+  - {name: JP-131, type: socks5, server: 192.0.2.132, port: 1131, udp: true}
+  - {name: US-132, type: socks5, server: 192.0.2.133, port: 1132, udp: true}
+  - {name: SG-133, type: socks5, server: 192.0.2.134, port: 1133, udp: true}
+  - {name: TW-134, type: socks5, server: 192.0.2.135, port: 1134, udp: true}
+  - {name: HK-135, type: socks5, server: 192.0.2.136, port: 1135, udp: true}
+  - {name: JP-136, type: socks5, server: 192.0.2.137, port: 1136, udp: true}
+  - {name: US-137, type: socks5, server: 192.0.2.138, port: 1137, udp: true}
+  - {name: SG-138, type: socks5, server: 192.0.2.139, port: 1138, udp: true}
+  - {name: TW-139, type: socks5, server: 192.0.2.140, port: 1139, udp: true}
+  - {name: HK-140, type: socks5, server: 192.0.2.141, port: 1140, udp: true}
+  - {name: JP-141, type: socks5, server: 192.0.2.142, port: 1141, udp: true}
+  - {name: US-142, type: socks5, server: 192.0.2.143, port: 1142, udp: true}
+  - {name: SG-143, type: socks5, server: 192.0.2.144, port: 1143, udp: true}
+  - {name: TW-144, type: socks5, server: 192.0.2.145, port: 1144, udp: true}
+  - {name: HK-145, type: socks5, server: 192.0.2.146, port: 1145, udp: true}
+  - {name: JP-146, type: socks5, server: 192.0.2.147, port: 1146, udp: true}
+  - {name: US-147, type: socks5, server: 192.0.2.148, port: 1147, udp: true}
+  - {name: SG-148, type: socks5, server: 192.0.2.149, port: 1148, udp: true}
+  - {name: TW-149, type: socks5, server: 192.0.2.150, port: 1149, udp: true}
+  - {name: HK-150, type: socks5, server: 192.0.2.151, port: 1150, udp: true}
+  - {name: JP-151, type: socks5, server: 192.0.2.152, port: 1151, udp: true}
+  - {name: US-152, type: socks5, server: 192.0.2.153, port: 1152, udp: true}
+  - {name: SG-153, type: socks5, server: 192.0.2.154, port: 1153, udp: true}
+  - {name: TW-154, type: socks5, server: 192.0.2.155, port: 1154, udp: true}
+  - {name: HK-155, type: socks5, server: 192.0.2.156, port: 1155, udp: true}
+  - {name: JP-156, type: socks5, server: 192.0.2.157, port: 1156, udp: true}
+  - {name: US-157, type: socks5, server: 192.0.2.158, port: 1157, udp: true}
+  - {name: SG-158, type: socks5, server: 192.0.2.159, port: 1158, udp: true}
+  - {name: TW-159, type: socks5, server: 192.0.2.160, port: 1159, udp: true}
+  - {name: HK-160, type: socks5, server: 192.0.2.161, port: 1160, udp: true}
+  - {name: JP-161, type: socks5, server: 192.0.2.162, port: 1161, udp: true}
+  - {name: US-162, type: socks5, server: 192.0.2.163, port: 1162, udp: true}
+  - {name: SG-163, type: socks5, server: 192.0.2.164, port: 1163, udp: true}
+  - {name: TW-164, type: socks5, server: 192.0.2.165, port: 1164, udp: true}
+  - {name: HK-165, type: socks5, server: 192.0.2.166, port: 1165, udp: true}
+  - {name: JP-166, type: socks5, server: 192.0.2.167, port: 1166, udp: true}
+  - {name: US-167, type: socks5, server: 192.0.2.168, port: 1167, udp: true}
+  - {name: SG-168, type: socks5, server: 192.0.2.169, port: 1168, udp: true}
+  - {name: TW-169, type: socks5, server: 192.0.2.170, port: 1169, udp: true}
+  - {name: HK-170, type: socks5, server: 192.0.2.171, port: 1170, udp: true}
+  - {name: JP-171, type: socks5, server: 192.0.2.172, port: 1171, udp: true}
+  - {name: US-172, type: socks5, server: 192.0.2.173, port: 1172, udp: true}
+  - {name: SG-173, type: socks5, server: 192.0.2.174, port: 1173, udp: true}
+  - {name: TW-174, type: socks5, server: 192.0.2.175, port: 1174, udp: true}
+  - {name: HK-175, type: socks5, server: 192.0.2.176, port: 1175, udp: true}
+  - {name: JP-176, type: socks5, server: 192.0.2.177, port: 1176, udp: true}
+  - {name: US-177, type: socks5, server: 192.0.2.178, port: 1177, udp: true}
+  - {name: SG-178, type: socks5, server: 192.0.2.179, port: 1178, udp: true}
+  - {name: TW-179, type: socks5, server: 192.0.2.180, port: 1179, udp: true}
+  - {name: HK-180, type: socks5, server: 192.0.2.181, port: 1180, udp: true}
+  - {name: JP-181, type: socks5, server: 192.0.2.182, port: 1181, udp: true}
+  - {name: US-182, type: socks5, server: 192.0.2.183, port: 1182, udp: true}
+  - {name: SG-183, type: socks5, server: 192.0.2.184, port: 1183, udp: true}
+  - {name: TW-184, type: socks5, server: 192.0.2.185, port: 1184, udp: true}
+  - {name: HK-185, type: socks5, server: 192.0.2.186, port: 1185, udp: true}
+  - {name: JP-186, type: socks5, server: 192.0.2.187, port: 1186, udp: true}
+  - {name: US-187, type: socks5, server: 192.0.2.188, port: 1187, udp: true}
+  - {name: SG-188, type: socks5, server: 192.0.2.189, port: 1188, udp: true}
+  - {name: TW-189, type: socks5, server: 192.0.2.190, port: 1189, udp: true}
+  - {name: HK-190, type: socks5, server: 192.0.2.191, port: 1190, udp: true}
+  - {name: JP-191, type: socks5, server: 192.0.2.192, port: 1191, udp: true}
+  - {name: US-192, type: socks5, server: 192.0.2.193, port: 1192, udp: true}
+  - {name: SG-193, type: socks5, server: 192.0.2.194, port: 1193, udp: true}
+  - {name: TW-194, type: socks5, server: 192.0.2.195, port: 1194, udp: true}
+  - {name: HK-195, type: socks5, server: 192.0.2.196, port: 1195, udp: true}
+  - {name: JP-196, type: socks5, server: 192.0.2.197, port: 1196, udp: true}
+  - {name: US-197, type: socks5, server: 192.0.2.198, port: 1197, udp: true}
+  - {name: SG-198, type: socks5, server: 192.0.2.199, port: 1198, udp: true}
+  - {name: TW-199, type: socks5, server: 192.0.2.200, port: 1199, udp: true}
+  - {name: HK-200, type: socks5, server: 192.0.2.201, port: 1200, udp: true}
+  - {name: JP-201, type: socks5, server: 192.0.2.202, port: 1201, udp: true}
+  - {name: US-202, type: socks5, server: 192.0.2.203, port: 1202, udp: true}
+  - {name: SG-203, type: socks5, server: 192.0.2.204, port: 1203, udp: true}
+  - {name: TW-204, type: socks5, server: 192.0.2.205, port: 1204, udp: true}
+  - {name: HK-205, type: socks5, server: 192.0.2.206, port: 1205, udp: true}
+  - {name: JP-206, type: socks5, server: 192.0.2.207, port: 1206, udp: true}
+  - {name: US-207, type: socks5, server: 192.0.2.208, port: 1207, udp: true}
+  - {name: SG-208, type: socks5, server: 192.0.2.209, port: 1208, udp: true}
+  - {name: TW-209, type: socks5, server: 192.0.2.210, port: 1209, udp: true}
+  - {name: HK-210, type: socks5, server: 192.0.2.211, port: 1210, udp: true}
+  - {name: JP-211, type: socks5, server: 192.0.2.212, port: 1211, udp: true}
+  - {name: US-212, type: socks5, server: 192.0.2.213, port: 1212, udp: true}
+  - {name: SG-213, type: socks5, server: 192.0.2.214, port: 1213, udp: true}
+  - {name: TW-214, type: socks5, server: 192.0.2.215, port: 1214, udp: true}
+  - {name: HK-215, type: socks5, server: 192.0.2.216, port: 1215, udp: true}
+  - {name: JP-216, type: socks5, server: 192.0.2.217, port: 1216, udp: true}
+  - {name: US-217, type: socks5, server: 192.0.2.218, port: 1217, udp: true}
+  - {name: SG-218, type: socks5, server: 192.0.2.219, port: 1218, udp: true}
+  - {name: TW-219, type: socks5, server: 192.0.2.220, port: 1219, udp: true}
+  - {name: HK-220, type: socks5, server: 192.0.2.221, port: 1220, udp: true}
+  - {name: JP-221, type: socks5, server: 192.0.2.222, port: 1221, udp: true}
+  - {name: US-222, type: socks5, server: 192.0.2.223, port: 1222, udp: true}
+  - {name: SG-223, type: socks5, server: 192.0.2.224, port: 1223, udp: true}
+  - {name: TW-224, type: socks5, server: 192.0.2.225, port: 1224, udp: true}
+  - {name: HK-225, type: socks5, server: 192.0.2.226, port: 1225, udp: true}
+  - {name: JP-226, type: socks5, server: 192.0.2.227, port: 1226, udp: true}
+  - {name: US-227, type: socks5, server: 192.0.2.228, port: 1227, udp: true}
+  - {name: SG-228, type: socks5, server: 192.0.2.229, port: 1228, udp: true}
+  - {name: TW-229, type: socks5, server: 192.0.2.230, port: 1229, udp: true}
+  - {name: HK-230, type: socks5, server: 192.0.2.231, port: 1230, udp: true}
+  - {name: JP-231, type: socks5, server: 192.0.2.232, port: 1231, udp: true}
+  - {name: US-232, type: socks5, server: 192.0.2.233, port: 1232, udp: true}
+  - {name: SG-233, type: socks5, server: 192.0.2.234, port: 1233, udp: true}
+  - {name: TW-234, type: socks5, server: 192.0.2.235, port: 1234, udp: true}
+  - {name: HK-235, type: socks5, server: 192.0.2.236, port: 1235, udp: true}
+  - {name: JP-236, type: socks5, server: 192.0.2.237, port: 1236, udp: true}
+  - {name: US-237, type: socks5, server: 192.0.2.238, port: 1237, udp: true}
+  - {name: SG-238, type: socks5, server: 192.0.2.239, port: 1238, udp: true}
+  - {name: TW-239, type: socks5, server: 192.0.2.240, port: 1239, udp: true}
+  - {name: HK-240, type: socks5, server: 192.0.2.241, port: 1240, udp: true}
+  - {name: JP-241, type: socks5, server: 192.0.2.242, port: 1241, udp: true}
+  - {name: US-242, type: socks5, server: 192.0.2.243, port: 1242, udp: true}
+  - {name: SG-243, type: socks5, server: 192.0.2.244, port: 1243, udp: true}
+  - {name: TW-244, type: socks5, server: 192.0.2.245, port: 1244, udp: true}
+  - {name: HK-245, type: socks5, server: 192.0.2.246, port: 1245, udp: true}
+  - {name: JP-246, type: socks5, server: 192.0.2.247, port: 1246, udp: true}
+  - {name: US-247, type: socks5, server: 192.0.2.248, port: 1247, udp: true}
+  - {name: SG-248, type: socks5, server: 192.0.2.249, port: 1248, udp: true}
+  - {name: TW-249, type: socks5, server: 192.0.2.250, port: 1249, udp: true}
+  - {name: HK-250, type: socks5, server: 192.0.2.1, port: 1250, udp: true}
+  - {name: JP-251, type: socks5, server: 192.0.2.2, port: 1251, udp: true}
+  - {name: US-252, type: socks5, server: 192.0.2.3, port: 1252, udp: true}
+  - {name: SG-253, type: socks5, server: 192.0.2.4, port: 1253, udp: true}
+  - {name: TW-254, type: socks5, server: 192.0.2.5, port: 1254, udp: true}
+  - {name: HK-255, type: socks5, server: 192.0.2.6, port: 1255, udp: true}
+  - {name: JP-256, type: socks5, server: 192.0.2.7, port: 1256, udp: true}
+  - {name: US-257, type: socks5, server: 192.0.2.8, port: 1257, udp: true}
+  - {name: SG-258, type: socks5, server: 192.0.2.9, port: 1258, udp: true}
+  - {name: TW-259, type: socks5, server: 192.0.2.10, port: 1259, udp: true}
+  - {name: HK-260, type: socks5, server: 192.0.2.11, port: 1260, udp: true}
+  - {name: JP-261, type: socks5, server: 192.0.2.12, port: 1261, udp: true}
+  - {name: US-262, type: socks5, server: 192.0.2.13, port: 1262, udp: true}
+  - {name: SG-263, type: socks5, server: 192.0.2.14, port: 1263, udp: true}
+  - {name: TW-264, type: socks5, server: 192.0.2.15, port: 1264, udp: true}
+  - {name: HK-265, type: socks5, server: 192.0.2.16, port: 1265, udp: true}
+  - {name: JP-266, type: socks5, server: 192.0.2.17, port: 1266, udp: true}
+  - {name: US-267, type: socks5, server: 192.0.2.18, port: 1267, udp: true}
+  - {name: SG-268, type: socks5, server: 192.0.2.19, port: 1268, udp: true}
+  - {name: TW-269, type: socks5, server: 192.0.2.20, port: 1269, udp: true}
+  - {name: HK-270, type: socks5, server: 192.0.2.21, port: 1270, udp: true}
+  - {name: JP-271, type: socks5, server: 192.0.2.22, port: 1271, udp: true}
+  - {name: US-272, type: socks5, server: 192.0.2.23, port: 1272, udp: true}
+  - {name: SG-273, type: socks5, server: 192.0.2.24, port: 1273, udp: true}
+  - {name: TW-274, type: socks5, server: 192.0.2.25, port: 1274, udp: true}
+  - {name: HK-275, type: socks5, server: 192.0.2.26, port: 1275, udp: true}
+  - {name: JP-276, type: socks5, server: 192.0.2.27, port: 1276, udp: true}
+  - {name: US-277, type: socks5, server: 192.0.2.28, port: 1277, udp: true}
+  - {name: SG-278, type: socks5, server: 192.0.2.29, port: 1278, udp: true}
+  - {name: TW-279, type: socks5, server: 192.0.2.30, port: 1279, udp: true}
+  - {name: HK-280, type: socks5, server: 192.0.2.31, port: 1280, udp: true}
+  - {name: JP-281, type: socks5, server: 192.0.2.32, port: 1281, udp: true}
+  - {name: US-282, type: socks5, server: 192.0.2.33, port: 1282, udp: true}
+  - {name: SG-283, type: socks5, server: 192.0.2.34, port: 1283, udp: true}
+  - {name: TW-284, type: socks5, server: 192.0.2.35, port: 1284, udp: true}
+  - {name: HK-285, type: socks5, server: 192.0.2.36, port: 1285, udp: true}
+  - {name: JP-286, type: socks5, server: 192.0.2.37, port: 1286, udp: true}
+  - {name: US-287, type: socks5, server: 192.0.2.38, port: 1287, udp: true}
+  - {name: SG-288, type: socks5, server: 192.0.2.39, port: 1288, udp: true}
+  - {name: TW-289, type: socks5, server: 192.0.2.40, port: 1289, udp: true}
+  - {name: HK-290, type: socks5, server: 192.0.2.41, port: 1290, udp: true}
+  - {name: JP-291, type: socks5, server: 192.0.2.42, port: 1291, udp: true}
+  - {name: US-292, type: socks5, server: 192.0.2.43, port: 1292, udp: true}
+  - {name: SG-293, type: socks5, server: 192.0.2.44, port: 1293, udp: true}
+  - {name: TW-294, type: socks5, server: 192.0.2.45, port: 1294, udp: true}
+  - {name: HK-295, type: socks5, server: 192.0.2.46, port: 1295, udp: true}
+  - {name: JP-296, type: socks5, server: 192.0.2.47, port: 1296, udp: true}
+  - {name: US-297, type: socks5, server: 192.0.2.48, port: 1297, udp: true}
+  - {name: SG-298, type: socks5, server: 192.0.2.49, port: 1298, udp: true}
+  - {name: TW-299, type: socks5, server: 192.0.2.50, port: 1299, udp: true}
+
+proxy-groups:
+  - name: HK-Auto
+    type: url-test
+    include-all-proxies: true
+    filter: "(?i)HK"
+    url: https://cp.cloudflare.com/generate_204
+    interval: 300
+  - name: JP-Auto
+    type: url-test
+    include-all-proxies: true
+    filter: "(?i)JP"
+    url: https://cp.cloudflare.com/generate_204
+    interval: 300
+  - name: US-Auto
+    type: url-test
+    include-all-proxies: true
+    filter: "(?i)US"
+    url: https://cp.cloudflare.com/generate_204
+    interval: 300
+  - name: SG-Auto
+    type: url-test
+    include-all-proxies: true
+    filter: "(?i)SG"
+    url: https://cp.cloudflare.com/generate_204
+    interval: 300
+  - name: TW-Auto
+    type: url-test
+    include-all-proxies: true
+    filter: "(?i)TW"
+    url: https://cp.cloudflare.com/generate_204
+    interval: 300
+  - name: All
+    type: select
+    proxies:
+      - HK-000
+      - JP-001
+      - US-002
+      - SG-003
+      - TW-004
+      - HK-005
+      - JP-006
+      - US-007
+      - SG-008
+      - TW-009
+      - HK-010
+      - JP-011
+      - US-012
+      - SG-013
+      - TW-014
+      - HK-015
+      - JP-016
+      - US-017
+      - SG-018
+      - TW-019
+      - HK-020
+      - JP-021
+      - US-022
+      - SG-023
+      - TW-024
+      - HK-025
+      - JP-026
+      - US-027
+      - SG-028
+      - TW-029
+      - HK-030
+      - JP-031
+      - US-032
+      - SG-033
+      - TW-034
+      - HK-035
+      - JP-036
+      - US-037
+      - SG-038
+      - TW-039
+      - HK-040
+      - JP-041
+      - US-042
+      - SG-043
+      - TW-044
+      - HK-045
+      - JP-046
+      - US-047
+      - SG-048
+      - TW-049
+      - HK-050
+      - JP-051
+      - US-052
+      - SG-053
+      - TW-054
+      - HK-055
+      - JP-056
+      - US-057
+      - SG-058
+      - TW-059
+      - HK-060
+      - JP-061
+      - US-062
+      - SG-063
+      - TW-064
+      - HK-065
+      - JP-066
+      - US-067
+      - SG-068
+      - TW-069
+      - HK-070
+      - JP-071
+      - US-072
+      - SG-073
+      - TW-074
+      - HK-075
+      - JP-076
+      - US-077
+      - SG-078
+      - TW-079
+      - HK-080
+      - JP-081
+      - US-082
+      - SG-083
+      - TW-084
+      - HK-085
+      - JP-086
+      - US-087
+      - SG-088
+      - TW-089
+      - HK-090
+      - JP-091
+      - US-092
+      - SG-093
+      - TW-094
+      - HK-095
+      - JP-096
+      - US-097
+      - SG-098
+      - TW-099
+      - HK-100
+      - JP-101
+      - US-102
+      - SG-103
+      - TW-104
+      - HK-105
+      - JP-106
+      - US-107
+      - SG-108
+      - TW-109
+      - HK-110
+      - JP-111
+      - US-112
+      - SG-113
+      - TW-114
+      - HK-115
+      - JP-116
+      - US-117
+      - SG-118
+      - TW-119
+      - HK-120
+      - JP-121
+      - US-122
+      - SG-123
+      - TW-124
+      - HK-125
+      - JP-126
+      - US-127
+      - SG-128
+      - TW-129
+      - HK-130
+      - JP-131
+      - US-132
+      - SG-133
+      - TW-134
+      - HK-135
+      - JP-136
+      - US-137
+      - SG-138
+      - TW-139
+      - HK-140
+      - JP-141
+      - US-142
+      - SG-143
+      - TW-144
+      - HK-145
+      - JP-146
+      - US-147
+      - SG-148
+      - TW-149
+      - HK-150
+      - JP-151
+      - US-152
+      - SG-153
+      - TW-154
+      - HK-155
+      - JP-156
+      - US-157
+      - SG-158
+      - TW-159
+      - HK-160
+      - JP-161
+      - US-162
+      - SG-163
+      - TW-164
+      - HK-165
+      - JP-166
+      - US-167
+      - SG-168
+      - TW-169
+      - HK-170
+      - JP-171
+      - US-172
+      - SG-173
+      - TW-174
+      - HK-175
+      - JP-176
+      - US-177
+      - SG-178
+      - TW-179
+      - HK-180
+      - JP-181
+      - US-182
+      - SG-183
+      - TW-184
+      - HK-185
+      - JP-186
+      - US-187
+      - SG-188
+      - TW-189
+      - HK-190
+      - JP-191
+      - US-192
+      - SG-193
+      - TW-194
+      - HK-195
+      - JP-196
+      - US-197
+      - SG-198
+      - TW-199
+      - HK-200
+      - JP-201
+      - US-202
+      - SG-203
+      - TW-204
+      - HK-205
+      - JP-206
+      - US-207
+      - SG-208
+      - TW-209
+      - HK-210
+      - JP-211
+      - US-212
+      - SG-213
+      - TW-214
+      - HK-215
+      - JP-216
+      - US-217
+      - SG-218
+      - TW-219
+      - HK-220
+      - JP-221
+      - US-222
+      - SG-223
+      - TW-224
+      - HK-225
+      - JP-226
+      - US-227
+      - SG-228
+      - TW-229
+      - HK-230
+      - JP-231
+      - US-232
+      - SG-233
+      - TW-234
+      - HK-235
+      - JP-236
+      - US-237
+      - SG-238
+      - TW-239
+      - HK-240
+      - JP-241
+      - US-242
+      - SG-243
+      - TW-244
+      - HK-245
+      - JP-246
+      - US-247
+      - SG-248
+      - TW-249
+      - HK-250
+      - JP-251
+      - US-252
+      - SG-253
+      - TW-254
+      - HK-255
+      - JP-256
+      - US-257
+      - SG-258
+      - TW-259
+      - HK-260
+      - JP-261
+      - US-262
+      - SG-263
+      - TW-264
+      - HK-265
+      - JP-266
+      - US-267
+      - SG-268
+      - TW-269
+      - HK-270
+      - JP-271
+      - US-272
+      - SG-273
+      - TW-274
+      - HK-275
+      - JP-276
+      - US-277
+      - SG-278
+      - TW-279
+      - HK-280
+      - JP-281
+      - US-282
+      - SG-283
+      - TW-284
+      - HK-285
+      - JP-286
+      - US-287
+      - SG-288
+      - TW-289
+      - HK-290
+      - JP-291
+      - US-292
+      - SG-293
+      - TW-294
+      - HK-295
+      - JP-296
+      - US-297
+      - SG-298
+      - TW-299
+  - name: Proxy
+    type: select
+    proxies: [HK-Auto, JP-Auto, US-Auto, SG-Auto, TW-Auto, All, DIRECT]
+  - name: Streaming
+    type: select
+    proxies: [US-Auto, JP-Auto, Proxy]
+
+rules:
+  - DOMAIN-SUFFIX,site0.example,DIRECT
+  - DOMAIN-KEYWORD,site1.example,DIRECT
+  - DOMAIN,site2.example,DIRECT
+  - DOMAIN-SUFFIX,site3.example,DIRECT
+  - DOMAIN-KEYWORD,site4.example,DIRECT
+  - DOMAIN,site5.example,DIRECT
+  - DOMAIN-SUFFIX,site6.example,DIRECT
+  - DOMAIN-KEYWORD,site7.example,DIRECT
+  - DOMAIN,site8.example,DIRECT
+  - DOMAIN-SUFFIX,site9.example,Streaming
+  - DOMAIN-KEYWORD,site10.example,Streaming
+  - DOMAIN,site11.example,Streaming
+  - DOMAIN-SUFFIX,site12.example,Streaming
+  - DOMAIN-KEYWORD,site13.example,HK-Auto
+  - DOMAIN,site14.example,HK-Auto
+  - DOMAIN-SUFFIX,site15.example,HK-Auto
+  - DOMAIN-KEYWORD,site16.example,HK-Auto
+  - DOMAIN,site17.example,HK-Auto
+  - DOMAIN-SUFFIX,site18.example,JP-Auto
+  - DOMAIN-KEYWORD,site19.example,JP-Auto
+  - DOMAIN,site20.example,JP-Auto
+  - DOMAIN-SUFFIX,site21.example,JP-Auto
+  - DOMAIN-KEYWORD,site22.example,JP-Auto
+  - DOMAIN,site23.example,JP-Auto
+  - DOMAIN-SUFFIX,site24.example,JP-Auto
+  - DOMAIN-KEYWORD,site25.example,JP-Auto
+  - DOMAIN,site26.example,REJECT
+  - DOMAIN-SUFFIX,site27.example,US-Auto
+  - DOMAIN-KEYWORD,site28.example,US-Auto
+  - DOMAIN,site29.example,US-Auto
+  - DOMAIN-SUFFIX,site30.example,US-Auto
+  - DOMAIN-KEYWORD,site31.example,US-Auto
+  - DOMAIN,site32.example,US-Auto
+  - DOMAIN-SUFFIX,site33.example,US-Auto
+  - DOMAIN-KEYWORD,site34.example,US-Auto
+  - DOMAIN,site35.example,US-Auto
+  - DOMAIN-SUFFIX,site36.example,Proxy
+  - DOMAIN-KEYWORD,site37.example,Proxy
+  - DOMAIN,site38.example,Proxy
+  - DOMAIN-SUFFIX,site39.example,DIRECT
+  - DOMAIN-KEYWORD,site40.example,DIRECT
+  - DOMAIN,site41.example,DIRECT
+  - DOMAIN-SUFFIX,site42.example,DIRECT
+  - DOMAIN-KEYWORD,site43.example,DIRECT
+  - DOMAIN,site44.example,DIRECT
+  - DOMAIN-SUFFIX,site45.example,Streaming
+  - DOMAIN-KEYWORD,site46.example,Streaming
+  - DOMAIN,site47.example,Streaming
+  - DOMAIN-SUFFIX,site48.example,Streaming
+  - DOMAIN-KEYWORD,site49.example,Streaming
+  - DOMAIN,site50.example,Streaming
+  - DOMAIN-SUFFIX,site51.example,Streaming
+  - DOMAIN-KEYWORD,site52.example,HK-Auto
+  - DOMAIN,site53.example,HK-Auto
+  - DOMAIN-SUFFIX,site54.example,JP-Auto
+  - DOMAIN-KEYWORD,site55.example,JP-Auto
+  - DOMAIN,site56.example,JP-Auto
+  - DOMAIN-SUFFIX,site57.example,JP-Auto
+  - DOMAIN-KEYWORD,site58.example,JP-Auto
+  - DOMAIN,site59.example,JP-Auto
+  - DOMAIN-SUFFIX,site60.example,JP-Auto
+  - DOMAIN-KEYWORD,site61.example,JP-Auto
+  - DOMAIN,site62.example,JP-Auto
+  - DOMAIN-SUFFIX,site63.example,REJECT
+  - DOMAIN-KEYWORD,site64.example,REJECT
+  - DOMAIN,site65.example,US-Auto
+  - DOMAIN-SUFFIX,site66.example,US-Auto
+  - DOMAIN-KEYWORD,site67.example,US-Auto
+  - DOMAIN,site68.example,US-Auto
+  - DOMAIN-SUFFIX,site69.example,US-Auto
+  - DOMAIN-KEYWORD,site70.example,US-Auto
+  - DOMAIN,site71.example,US-Auto
+  - DOMAIN-SUFFIX,site72.example,Proxy
+  - DOMAIN-KEYWORD,site73.example,Proxy
+  - DOMAIN,site74.example,Proxy
+  - DOMAIN-SUFFIX,site75.example,Proxy
+  - DOMAIN-KEYWORD,site76.example,Proxy
+  - DOMAIN,site77.example,Proxy
+  - DOMAIN-SUFFIX,site78.example,DIRECT
+  - DOMAIN-KEYWORD,site79.example,DIRECT
+  - DOMAIN,site80.example,DIRECT
+  - DOMAIN-SUFFIX,site81.example,Streaming
+  - DOMAIN-KEYWORD,site82.example,Streaming
+  - DOMAIN,site83.example,Streaming
+  - DOMAIN-SUFFIX,site84.example,Streaming
+  - DOMAIN-KEYWORD,site85.example,Streaming
+  - DOMAIN,site86.example,Streaming
+  - DOMAIN-SUFFIX,site87.example,Streaming
+  - DOMAIN-KEYWORD,site88.example,Streaming
+  - DOMAIN,site89.example,Streaming
+  - DOMAIN-SUFFIX,site90.example,HK-Auto
+  - DOMAIN-KEYWORD,site91.example,JP-Auto
+  - DOMAIN,site92.example,JP-Auto
+  - DOMAIN-SUFFIX,site93.example,JP-Auto
+  - DOMAIN-KEYWORD,site94.example,JP-Auto
+  - DOMAIN,site95.example,JP-Auto
+  - DOMAIN-SUFFIX,site96.example,JP-Auto
+  - DOMAIN-KEYWORD,site97.example,JP-Auto
+  - DOMAIN,site98.example,JP-Auto
+  - DOMAIN-SUFFIX,site99.example,REJECT
+  - DOMAIN-KEYWORD,site100.example,REJECT
+  - DOMAIN,site101.example,REJECT
+  - DOMAIN-SUFFIX,site102.example,REJECT
+  - DOMAIN-KEYWORD,site103.example,REJECT
+  - DOMAIN,site104.example,US-Auto
+  - DOMAIN-SUFFIX,site105.example,US-Auto
+  - DOMAIN-KEYWORD,site106.example,US-Auto
+  - DOMAIN,site107.example,US-Auto
+  - DOMAIN-SUFFIX,site108.example,Proxy
+  - DOMAIN-KEYWORD,site109.example,Proxy
+  - DOMAIN,site110.example,Proxy
+  - DOMAIN-SUFFIX,site111.example,Proxy
+  - DOMAIN-KEYWORD,site112.example,Proxy
+  - DOMAIN,site113.example,Proxy
+  - DOMAIN-SUFFIX,site114.example,Proxy
+  - DOMAIN-KEYWORD,site115.example,Proxy
+  - DOMAIN,site116.example,Proxy
+  - DOMAIN-SUFFIX,site117.example,DIRECT
+  - DOMAIN-KEYWORD,site118.example,DIRECT
+  - DOMAIN,site119.example,DIRECT
+  - DOMAIN-SUFFIX,site120.example,DIRECT
+  - DOMAIN-KEYWORD,site121.example,DIRECT
+  - DOMAIN,site122.example,DIRECT
+  - DOMAIN-SUFFIX,site123.example,DIRECT
+  - DOMAIN-KEYWORD,site124.example,DIRECT
+  - DOMAIN,site125.example,DIRECT
+  - DOMAIN-SUFFIX,site126.example,Streaming
+  - DOMAIN-KEYWORD,site127.example,Streaming
+  - DOMAIN,site128.example,Streaming
+  - DOMAIN-SUFFIX,site129.example,Streaming
+  - DOMAIN-KEYWORD,site130.example,HK-Auto
+  - DOMAIN,site131.example,HK-Auto
+  - DOMAIN-SUFFIX,site132.example,HK-Auto
+  - DOMAIN-KEYWORD,site133.example,HK-Auto
+  - DOMAIN,site134.example,HK-Auto
+  - DOMAIN-SUFFIX,site135.example,JP-Auto
+  - DOMAIN-KEYWORD,site136.example,JP-Auto
+  - DOMAIN,site137.example,JP-Auto
+  - DOMAIN-SUFFIX,site138.example,JP-Auto
+  - DOMAIN-KEYWORD,site139.example,JP-Auto
+  - DOMAIN,site140.example,JP-Auto
+  - DOMAIN-SUFFIX,site141.example,JP-Auto
+  - DOMAIN-KEYWORD,site142.example,JP-Auto
+  - DOMAIN,site143.example,REJECT
+  - DOMAIN-SUFFIX,site144.example,US-Auto
+  - DOMAIN-KEYWORD,site145.example,US-Auto
+  - DOMAIN,site146.example,US-Auto
+  - DOMAIN-SUFFIX,site147.example,US-Auto
+  - DOMAIN-KEYWORD,site148.example,US-Auto
+  - DOMAIN,site149.example,US-Auto
+  - DOMAIN-SUFFIX,site150.example,US-Auto
+  - DOMAIN-KEYWORD,site151.example,US-Auto
+  - DOMAIN,site152.example,US-Auto
+  - DOMAIN-SUFFIX,site153.example,Proxy
+  - DOMAIN-KEYWORD,site154.example,Proxy
+  - DOMAIN,site155.example,Proxy
+  - DOMAIN-SUFFIX,site156.example,DIRECT
+  - DOMAIN-KEYWORD,site157.example,DIRECT
+  - DOMAIN,site158.example,DIRECT
+  - DOMAIN-SUFFIX,site159.example,DIRECT
+  - DOMAIN-KEYWORD,site160.example,DIRECT
+  - DOMAIN,site161.example,DIRECT
+  - DOMAIN-SUFFIX,site162.example,Streaming
+  - DOMAIN-KEYWORD,site163.example,Streaming
+  - DOMAIN,site164.example,Streaming
+  - DOMAIN-SUFFIX,site165.example,Streaming
+  - DOMAIN-KEYWORD,site166.example,Streaming
+  - DOMAIN,site167.example,Streaming
+  - DOMAIN-SUFFIX,site168.example,Streaming
+  - DOMAIN-KEYWORD,site169.example,HK-Auto
+  - DOMAIN,site170.example,HK-Auto
+  - DOMAIN-SUFFIX,site171.example,JP-Auto
+  - DOMAIN-KEYWORD,site172.example,JP-Auto
+  - DOMAIN,site173.example,JP-Auto
+  - DOMAIN-SUFFIX,site174.example,JP-Auto
+  - DOMAIN-KEYWORD,site175.example,JP-Auto
+  - DOMAIN,site176.example,JP-Auto
+  - DOMAIN-SUFFIX,site177.example,JP-Auto
+  - DOMAIN-KEYWORD,site178.example,JP-Auto
+  - DOMAIN,site179.example,JP-Auto
+  - DOMAIN-SUFFIX,site180.example,REJECT
+  - DOMAIN-KEYWORD,site181.example,REJECT
+  - DOMAIN,site182.example,US-Auto
+  - DOMAIN-SUFFIX,site183.example,US-Auto
+  - DOMAIN-KEYWORD,site184.example,US-Auto
+  - DOMAIN,site185.example,US-Auto
+  - DOMAIN-SUFFIX,site186.example,US-Auto
+  - DOMAIN-KEYWORD,site187.example,US-Auto
+  - DOMAIN,site188.example,US-Auto
+  - DOMAIN-SUFFIX,site189.example,Proxy
+  - DOMAIN-KEYWORD,site190.example,Proxy
+  - DOMAIN,site191.example,Proxy
+  - DOMAIN-SUFFIX,site192.example,Proxy
+  - DOMAIN-KEYWORD,site193.example,Proxy
+  - DOMAIN,site194.example,Proxy
+  - DOMAIN-SUFFIX,site195.example,DIRECT
+  - DOMAIN-KEYWORD,site196.example,DIRECT
+  - DOMAIN,site197.example,DIRECT
+  - DOMAIN-SUFFIX,site198.example,Streaming
+  - DOMAIN-KEYWORD,site199.example,Streaming
+  - DOMAIN,site200.example,Streaming
+  - DOMAIN-SUFFIX,site201.example,Streaming
+  - DOMAIN-KEYWORD,site202.example,Streaming
+  - DOMAIN,site203.example,Streaming
+  - DOMAIN-SUFFIX,site204.example,Streaming
+  - DOMAIN-KEYWORD,site205.example,Streaming
+  - DOMAIN,site206.example,Streaming
+  - DOMAIN-SUFFIX,site207.example,HK-Auto
+  - DOMAIN-KEYWORD,site208.example,JP-Auto
+  - DOMAIN,site209.example,JP-Auto
+  - DOMAIN-SUFFIX,site210.example,JP-Auto
+  - DOMAIN-KEYWORD,site211.example,JP-Auto
+  - DOMAIN,site212.example,JP-Auto
+  - DOMAIN-SUFFIX,site213.example,JP-Auto
+  - DOMAIN-KEYWORD,site214.example,JP-Auto
+  - DOMAIN,site215.example,JP-Auto
+  - DOMAIN-SUFFIX,site216.example,REJECT
+  - DOMAIN-KEYWORD,site217.example,REJECT
+  - DOMAIN,site218.example,REJECT
+  - DOMAIN-SUFFIX,site219.example,REJECT
+  - DOMAIN-KEYWORD,site220.example,REJECT
+  - DOMAIN,site221.example,US-Auto
+  - DOMAIN-SUFFIX,site222.example,US-Auto
+  - DOMAIN-KEYWORD,site223.example,US-Auto
+  - DOMAIN,site224.example,US-Auto
+  - DOMAIN-SUFFIX,site225.example,Proxy
+  - DOMAIN-KEYWORD,site226.example,Proxy
+  - DOMAIN,site227.example,Proxy
+  - DOMAIN-SUFFIX,site228.example,Proxy
+  - DOMAIN-KEYWORD,site229.example,Proxy
+  - DOMAIN,site230.example,Proxy
+  - DOMAIN-SUFFIX,site231.example,Proxy
+  - DOMAIN-KEYWORD,site232.example,Proxy
+  - DOMAIN,site233.example,Proxy
+  - DOMAIN-SUFFIX,site234.example,DIRECT
+  - DOMAIN-KEYWORD,site235.example,DIRECT
+  - DOMAIN,site236.example,DIRECT
+  - DOMAIN-SUFFIX,site237.example,DIRECT
+  - DOMAIN-KEYWORD,site238.example,DIRECT
+  - DOMAIN,site239.example,DIRECT
+  - DOMAIN-SUFFIX,site240.example,DIRECT
+  - DOMAIN-KEYWORD,site241.example,DIRECT
+  - DOMAIN,site242.example,DIRECT
+  - DOMAIN-SUFFIX,site243.example,Streaming
+  - DOMAIN-KEYWORD,site244.example,Streaming
+  - DOMAIN,site245.example,Streaming
+  - DOMAIN-SUFFIX,site246.example,Streaming
+  - DOMAIN-KEYWORD,site247.example,HK-Auto
+  - DOMAIN,site248.example,HK-Auto
+  - DOMAIN-SUFFIX,site249.example,HK-Auto
+  - DOMAIN-KEYWORD,site250.example,HK-Auto
+  - DOMAIN,site251.example,HK-Auto
+  - DOMAIN-SUFFIX,site252.example,JP-Auto
+  - DOMAIN-KEYWORD,site253.example,JP-Auto
+  - DOMAIN,site254.example,JP-Auto
+  - DOMAIN-SUFFIX,site255.example,JP-Auto
+  - DOMAIN-KEYWORD,site256.example,JP-Auto
+  - DOMAIN,site257.example,JP-Auto
+  - DOMAIN-SUFFIX,site258.example,JP-Auto
+  - DOMAIN-KEYWORD,site259.example,JP-Auto
+  - DOMAIN,site260.example,REJECT
+  - DOMAIN-SUFFIX,site261.example,US-Auto
+  - DOMAIN-KEYWORD,site262.example,US-Auto
+  - DOMAIN,site263.example,US-Auto
+  - DOMAIN-SUFFIX,site264.example,US-Auto
+  - DOMAIN-KEYWORD,site265.example,US-Auto
+  - DOMAIN,site266.example,US-Auto
+  - DOMAIN-SUFFIX,site267.example,US-Auto
+  - DOMAIN-KEYWORD,site268.example,US-Auto
+  - DOMAIN,site269.example,US-Auto
+  - DOMAIN-SUFFIX,site270.example,Proxy
+  - DOMAIN-KEYWORD,site271.example,Proxy
+  - DOMAIN,site272.example,Proxy
+  - DOMAIN-SUFFIX,site273.example,DIRECT
+  - DOMAIN-KEYWORD,site274.example,DIRECT
+  - DOMAIN,site275.example,DIRECT
+  - DOMAIN-SUFFIX,site276.example,DIRECT
+  - DOMAIN-KEYWORD,site277.example,DIRECT
+  - DOMAIN,site278.example,DIRECT
+  - DOMAIN-SUFFIX,site279.example,Streaming
+  - DOMAIN-KEYWORD,site280.example,Streaming
+  - DOMAIN,site281.example,Streaming
+  - DOMAIN-SUFFIX,site282.example,Streaming
+  - DOMAIN-KEYWORD,site283.example,Streaming
+  - DOMAIN,site284.example,Streaming
+  - DOMAIN-SUFFIX,site285.example,Streaming
+  - DOMAIN-KEYWORD,site286.example,HK-Auto
+  - DOMAIN,site287.example,HK-Auto
+  - DOMAIN-SUFFIX,site288.example,JP-Auto
+  - DOMAIN-KEYWORD,site289.example,JP-Auto
+  - DOMAIN,site290.example,JP-Auto
+  - DOMAIN-SUFFIX,site291.example,JP-Auto
+  - DOMAIN-KEYWORD,site292.example,JP-Auto
+  - DOMAIN,site293.example,JP-Auto
+  - DOMAIN-SUFFIX,site294.example,JP-Auto
+  - DOMAIN-KEYWORD,site295.example,JP-Auto
+  - DOMAIN,site296.example,JP-Auto
+  - DOMAIN-SUFFIX,site297.example,REJECT
+  - DOMAIN-KEYWORD,site298.example,REJECT
+  - DOMAIN,site299.example,US-Auto
+  - DOMAIN-SUFFIX,site300.example,US-Auto
+  - DOMAIN-KEYWORD,site301.example,US-Auto
+  - DOMAIN,site302.example,US-Auto
+  - DOMAIN-SUFFIX,site303.example,US-Auto
+  - DOMAIN-KEYWORD,site304.example,US-Auto
+  - DOMAIN,site305.example,US-Auto
+  - DOMAIN-SUFFIX,site306.example,Proxy
+  - DOMAIN-KEYWORD,site307.example,Proxy
+  - DOMAIN,site308.example,Proxy
+  - DOMAIN-SUFFIX,site309.example,Proxy
+  - DOMAIN-KEYWORD,site310.example,Proxy
+  - DOMAIN,site311.example,Proxy
+  - DOMAIN-SUFFIX,site312.example,DIRECT
+  - DOMAIN-KEYWORD,site313.example,DIRECT
+  - DOMAIN,site314.example,DIRECT
+  - DOMAIN-SUFFIX,site315.example,Streaming
+  - DOMAIN-KEYWORD,site316.example,Streaming
+  - DOMAIN,site317.example,Streaming
+  - DOMAIN-SUFFIX,site318.example,Streaming
+  - DOMAIN-KEYWORD,site319.example,Streaming
+  - DOMAIN,site320.example,Streaming
+  - DOMAIN-SUFFIX,site321.example,Streaming
+  - DOMAIN-KEYWORD,site322.example,Streaming
+  - DOMAIN,site323.example,Streaming
+  - DOMAIN-SUFFIX,site324.example,HK-Auto
+  - DOMAIN-KEYWORD,site325.example,JP-Auto
+  - DOMAIN,site326.example,JP-Auto
+  - DOMAIN-SUFFIX,site327.example,JP-Auto
+  - DOMAIN-KEYWORD,site328.example,JP-Auto
+  - DOMAIN,site329.example,JP-Auto
+  - DOMAIN-SUFFIX,site330.example,JP-Auto
+  - DOMAIN-KEYWORD,site331.example,JP-Auto
+  - DOMAIN,site332.example,JP-Auto
+  - DOMAIN-SUFFIX,site333.example,REJECT
+  - DOMAIN-KEYWORD,site334.example,REJECT
+  - DOMAIN,site335.example,REJECT
+  - DOMAIN-SUFFIX,site336.example,REJECT
+  - DOMAIN-KEYWORD,site337.example,REJECT
+  - DOMAIN,site338.example,US-Auto
+  - DOMAIN-SUFFIX,site339.example,US-Auto
+  - DOMAIN-KEYWORD,site340.example,US-Auto
+  - DOMAIN,site341.example,US-Auto
+  - DOMAIN-SUFFIX,site342.example,Proxy
+  - DOMAIN-KEYWORD,site343.example,Proxy
+  - DOMAIN,site344.example,Proxy
+  - DOMAIN-SUFFIX,site345.example,Proxy
+  - DOMAIN-KEYWORD,site346.example,Proxy
+  - DOMAIN,site347.example,Proxy
+  - DOMAIN-SUFFIX,site348.example,Proxy
+  - DOMAIN-KEYWORD,site349.example,Proxy
+  - DOMAIN,site350.example,Proxy
+  - DOMAIN-SUFFIX,site351.example,DIRECT
+  - DOMAIN-KEYWORD,site352.example,DIRECT
+  - DOMAIN,site353.example,DIRECT
+  - DOMAIN-SUFFIX,site354.example,DIRECT
+  - DOMAIN-KEYWORD,site355.example,DIRECT
+  - DOMAIN,site356.example,DIRECT
+  - DOMAIN-SUFFIX,site357.example,DIRECT
+  - DOMAIN-KEYWORD,site358.example,DIRECT
+  - DOMAIN,site359.example,DIRECT
+  - DOMAIN-SUFFIX,site360.example,Streaming
+  - DOMAIN-KEYWORD,site361.example,Streaming
+  - DOMAIN,site362.example,Streaming
+  - DOMAIN-SUFFIX,site363.example,Streaming
+  - DOMAIN-KEYWORD,site364.example,HK-Auto
+  - DOMAIN,site365.example,HK-Auto
+  - DOMAIN-SUFFIX,site366.example,HK-Auto
+  - DOMAIN-KEYWORD,site367.example,HK-Auto
+  - DOMAIN,site368.example,HK-Auto
+  - DOMAIN-SUFFIX,site369.example,JP-Auto
+  - DOMAIN-KEYWORD,site370.example,JP-Auto
+  - DOMAIN,site371.example,JP-Auto
+  - DOMAIN-SUFFIX,site372.example,JP-Auto
+  - DOMAIN-KEYWORD,site373.example,JP-Auto
+  - DOMAIN,site374.example,JP-Auto
+  - DOMAIN-SUFFIX,site375.example,JP-Auto
+  - DOMAIN-KEYWORD,site376.example,JP-Auto
+  - DOMAIN,site377.example,REJECT
+  - DOMAIN-SUFFIX,site378.example,US-Auto
+  - DOMAIN-KEYWORD,site379.example,US-Auto
+  - DOMAIN,site380.example,US-Auto
+  - DOMAIN-SUFFIX,site381.example,US-Auto
+  - DOMAIN-KEYWORD,site382.example,US-Auto
+  - DOMAIN,site383.example,US-Auto
+  - DOMAIN-SUFFIX,site384.example,US-Auto
+  - DOMAIN-KEYWORD,site385.example,US-Auto
+  - DOMAIN,site386.example,US-Auto
+  - DOMAIN-SUFFIX,site387.example,Proxy
+  - DOMAIN-KEYWORD,site388.example,Proxy
+  - DOMAIN,site389.example,Proxy
+  - DOMAIN-SUFFIX,site390.example,DIRECT
+  - DOMAIN-KEYWORD,site391.example,DIRECT
+  - DOMAIN,site392.example,DIRECT
+  - DOMAIN-SUFFIX,site393.example,DIRECT
+  - DOMAIN-KEYWORD,site394.example,DIRECT
+  - DOMAIN,site395.example,DIRECT
+  - DOMAIN-SUFFIX,site396.example,Streaming
+  - DOMAIN-KEYWORD,site397.example,Streaming
+  - DOMAIN,site398.example,Streaming
+  - DOMAIN-SUFFIX,site399.example,Streaming
+  - DOMAIN-KEYWORD,site400.example,Streaming
+  - DOMAIN,site401.example,Streaming
+  - DOMAIN-SUFFIX,site402.example,Streaming
+  - DOMAIN-KEYWORD,site403.example,HK-Auto
+  - DOMAIN,site404.example,HK-Auto
+  - DOMAIN-SUFFIX,site405.example,JP-Auto
+  - DOMAIN-KEYWORD,site406.example,JP-Auto
+  - DOMAIN,site407.example,JP-Auto
+  - DOMAIN-SUFFIX,site408.example,JP-Auto
+  - DOMAIN-KEYWORD,site409.example,JP-Auto
+  - DOMAIN,site410.example,JP-Auto
+  - DOMAIN-SUFFIX,site411.example,JP-Auto
+  - DOMAIN-KEYWORD,site412.example,JP-Auto
+  - DOMAIN,site413.example,JP-Auto
+  - DOMAIN-SUFFIX,site414.example,REJECT
+  - DOMAIN-KEYWORD,site415.example,REJECT
+  - DOMAIN,site416.example,US-Auto
+  - DOMAIN-SUFFIX,site417.example,US-Auto
+  - DOMAIN-KEYWORD,site418.example,US-Auto
+  - DOMAIN,site419.example,US-Auto
+  - DOMAIN-SUFFIX,site420.example,US-Auto
+  - DOMAIN-KEYWORD,site421.example,US-Auto
+  - DOMAIN,site422.example,US-Auto
+  - DOMAIN-SUFFIX,site423.example,Proxy
+  - DOMAIN-KEYWORD,site424.example,Proxy
+  - DOMAIN,site425.example,Proxy
+  - DOMAIN-SUFFIX,site426.example,Proxy
+  - DOMAIN-KEYWORD,site427.example,Proxy
+  - DOMAIN,site428.example,Proxy
+  - DOMAIN-SUFFIX,site429.example,DIRECT
+  - DOMAIN-KEYWORD,site430.example,DIRECT
+  - DOMAIN,site431.example,DIRECT
+  - DOMAIN-SUFFIX,site432.example,Streaming
+  - DOMAIN-KEYWORD,site433.example,Streaming
+  - DOMAIN,site434.example,Streaming
+  - DOMAIN-SUFFIX,site435.example,Streaming
+  - DOMAIN-KEYWORD,site436.example,Streaming
+  - DOMAIN,site437.example,Streaming
+  - DOMAIN-SUFFIX,site438.example,Streaming
+  - DOMAIN-KEYWORD,site439.example,Streaming
+  - DOMAIN,site440.example,Streaming
+  - DOMAIN-SUFFIX,site441.example,HK-Auto
+  - DOMAIN-KEYWORD,site442.example,JP-Auto
+  - DOMAIN,site443.example,JP-Auto
+  - DOMAIN-SUFFIX,site444.example,JP-Auto
+  - DOMAIN-KEYWORD,site445.example,JP-Auto
+  - DOMAIN,site446.example,JP-Auto
+  - DOMAIN-SUFFIX,site447.example,JP-Auto
+  - DOMAIN-KEYWORD,site448.example,JP-Auto
+  - DOMAIN,site449.example,JP-Auto
+  - DOMAIN-SUFFIX,site450.example,REJECT
+  - DOMAIN-KEYWORD,site451.example,REJECT
+  - DOMAIN,site452.example,REJECT
+  - DOMAIN-SUFFIX,site453.example,REJECT
+  - DOMAIN-KEYWORD,site454.example,REJECT
+  - DOMAIN,site455.example,US-Auto
+  - DOMAIN-SUFFIX,site456.example,US-Auto
+  - DOMAIN-KEYWORD,site457.example,US-Auto
+  - DOMAIN,site458.example,US-Auto
+  - DOMAIN-SUFFIX,site459.example,Proxy
+  - DOMAIN-KEYWORD,site460.example,Proxy
+  - DOMAIN,site461.example,Proxy
+  - DOMAIN-SUFFIX,site462.example,Proxy
+  - DOMAIN-KEYWORD,site463.example,Proxy
+  - DOMAIN,site464.example,Proxy
+  - DOMAIN-SUFFIX,site465.example,Proxy
+  - DOMAIN-KEYWORD,site466.example,Proxy
+  - DOMAIN,site467.example,Proxy
+  - DOMAIN-SUFFIX,site468.example,DIRECT
+  - DOMAIN-KEYWORD,site469.example,DIRECT
+  - DOMAIN,site470.example,DIRECT
+  - DOMAIN-SUFFIX,site471.example,DIRECT
+  - DOMAIN-KEYWORD,site472.example,DIRECT
+  - DOMAIN,site473.example,DIRECT
+  - DOMAIN-SUFFIX,site474.example,DIRECT
+  - DOMAIN-KEYWORD,site475.example,DIRECT
+  - DOMAIN,site476.example,DIRECT
+  - DOMAIN-SUFFIX,site477.example,Streaming
+  - DOMAIN-KEYWORD,site478.example,Streaming
+  - DOMAIN,site479.example,Streaming
+  - DOMAIN-SUFFIX,site480.example,Streaming
+  - DOMAIN-KEYWORD,site481.example,HK-Auto
+  - DOMAIN,site482.example,HK-Auto
+  - DOMAIN-SUFFIX,site483.example,HK-Auto
+  - DOMAIN-KEYWORD,site484.example,HK-Auto
+  - DOMAIN,site485.example,HK-Auto
+  - DOMAIN-SUFFIX,site486.example,JP-Auto
+  - DOMAIN-KEYWORD,site487.example,JP-Auto
+  - DOMAIN,site488.example,JP-Auto
+  - DOMAIN-SUFFIX,site489.example,JP-Auto
+  - DOMAIN-KEYWORD,site490.example,JP-Auto
+  - DOMAIN,site491.example,JP-Auto
+  - DOMAIN-SUFFIX,site492.example,JP-Auto
+  - DOMAIN-KEYWORD,site493.example,JP-Auto
+  - DOMAIN,site494.example,REJECT
+  - DOMAIN-SUFFIX,site495.example,US-Auto
+  - DOMAIN-KEYWORD,site496.example,US-Auto
+  - DOMAIN,site497.example,US-Auto
+  - DOMAIN-SUFFIX,site498.example,US-Auto
+  - MATCH,Proxy

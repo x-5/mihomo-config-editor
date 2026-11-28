@@ -50,6 +50,14 @@
       "file": "relay-legacy.yaml",
       "mihomoValid": false,
       "reason": "type: relay was removed from mihomo; the editor flags it (E-RELAY) and migrates it."
+    },
+    {
+      "file": "sim-routing.yaml",
+      "mihomoValid": true
+    },
+    {
+      "file": "large-500-rules.yaml",
+      "mihomoValid": true
     }
   ]
 }

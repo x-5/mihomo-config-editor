@@ -24,6 +24,9 @@ import { Overview } from './components/Overview';
 import { EntityDrawer } from './components/EntityDrawer';
 import { GroupsView, InboundsView, OutboundsView } from './views/Views';
 import { RulesView } from './views/RulesView';
+
+// The topology canvas (React Flow + ELK worker) loads on first use.
+const TopologyView = lazy(() => import('./views/TopologyView').then((m) => ({ default: m.TopologyView })));
 import { copyText, downloadText, readFileText } from './lib/download';
 import { cn } from './lib/cn';
 import { SAMPLES } from './samples';
@@ -39,7 +42,7 @@ const NAV: { id: ViewId; label: string; icon: typeof Server; phase?: string }[] 
   { id: 'rules', label: 'Rules', icon: ListOrdered },
   { id: 'dns', label: 'DNS', icon: Globe, phase: 'later' },
   { id: 'advanced', label: 'Advanced', icon: Settings2, phase: 'later' },
-  { id: 'topology', label: 'Topology', icon: Network, phase: 'P3' },
+  { id: 'topology', label: 'Topology', icon: Network },
 ];
 
 export function App() {
@@ -240,7 +243,7 @@ export function App() {
             </button>
           ))}
         </nav>
-        <main className="min-h-0 flex-1 overflow-y-auto">
+        <main className={cn('min-h-0 flex-1', view === 'topology' ? 'overflow-hidden' : 'overflow-y-auto')}>
           {view === 'overview' ? (
             <Overview />
           ) : view === 'inbounds' ? (
@@ -251,6 +254,10 @@ export function App() {
             <GroupsView onToast={setToast} />
           ) : view === 'rules' ? (
             <RulesView onToast={setToast} />
+          ) : view === 'topology' ? (
+            <Suspense fallback={<div className="grid h-full place-items-center text-[var(--muted)]">Loading topology…</div>}>
+              <TopologyView />
+            </Suspense>
           ) : (
             <ModulePlaceholder view={view} />
           )}
@@ -260,7 +267,13 @@ export function App() {
             <EntityDrawer onToast={setToast} />
           </div>
         )}
-        <div className={cn('h-[45vh] min-h-0 md:h-auto', selection ? 'md:w-[34%] md:max-w-[640px]' : 'md:w-[46%] md:max-w-[820px]')}>
+        <div
+          className={cn(
+            'h-[45vh] min-h-0 md:h-auto',
+            // The topology canvas needs the room; the source pane narrows there.
+            view === 'topology' ? 'md:w-[26%] md:max-w-[520px]' : selection ? 'md:w-[34%] md:max-w-[640px]' : 'md:w-[46%] md:max-w-[820px]',
+          )}
+        >
           <Suspense
             fallback={<div className="grid h-full place-items-center border-l border-[var(--line)] text-[var(--muted)]">Loading editor…</div>}
           >
